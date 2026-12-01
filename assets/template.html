@@ -29,7 +29,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#06140d;font-fam
 .opt.ok b{background:#fff;color:#1f8a5b}
 .opt.dim{opacity:.35}
 .refin{margin-top:20px;font-size:34px;color:#9fe3bd;font-weight:600}
-.foot{position:absolute;bottom:120px;left:0;right:0;text-align:center;font-size:32px;color:#bcd2c2}
+.foot{position:absolute;bottom:64px;left:0;right:0;text-align:center;font-size:32px;color:#bcd2c2}
 .foot b{color:#e2bd63}
 .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 100px}
 .big{font-weight:800;font-size:96px;line-height:1.1;color:#f3d98b}
@@ -40,6 +40,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#06140d;font-fam
 <body><div id="bg"></div><div id="pat"></div><div id="app"></div>
 <script>
 const QS = window.QUIZ || [];
+const M = Object.assign({ title: 'GUESS THE SURAH', big: 'GUESS THE<br>SURAH', bg: ['#0f3b28', '#0a2418', '#06140d'] }, window.QMETA || {});
+document.getElementById('bg').style.background = `radial-gradient(120% 80% at 50% 0%,${M.bg[0]} 0%,${M.bg[1]} 45%,${M.bg[2]} 100%)`;
+document.body.style.background = M.bg[2];
+const optTop = {};
+const fit = (o) => o.length > 30 ? 34 : o.length > 23 ? 39 : 46;
+const arSize = (t) => t.length > 90 ? 44 : t.length > 60 ? 52 : t.length > 40 ? 60 : 68;
 const INTRO = 2.6, ASK = 8, REVEAL = 2.6, OUTRO = 4.5;
 const PER = ASK + REVEAL;
 window.TOTAL = INTRO + QS.length * PER + OUTRO;
@@ -51,7 +57,7 @@ window.render = function(t){
   let h = '';
   if (t < INTRO) {
     const a = ease(t / .6);
-    h = `<div class="center" style="opacity:${a};transform:translateY(${(1-a)*40}px)"><img class="logo" src="logo.png" onerror="this.remove()"><div class="big">GUESS THE<br>SURAH</div>
+    h = `<div class="center" style="opacity:${a};transform:translateY(${(1-a)*40}px)"><img class="logo" src="logo.png" onerror="this.remove()"><div class="big">${M.big}</div>
       <div class="mid">${QS.length} sawal · har sawal ${ASK} second<br>Kitne sahi bata sakte ho?</div></div>`;
   } else if (t < INTRO + QS.length * PER) {
     const k = Math.floor((t - INTRO) / PER), lt = t - INTRO - k * PER, q = QS[k];
@@ -60,15 +66,20 @@ window.render = function(t){
     const prog = ((k + Math.min(lt / ASK, 1)) / QS.length) * 100;
     const frac = rev ? 0 : (ASK - lt) / ASK;
     const C = 2 * Math.PI * 85;
-    h += `<div class="top">${brand}<div class="tag">GUESS THE SURAH</div><div class="sub">Sawal ${k + 1} / ${QS.length}</div></div>`;
+    h += `<div class="top">${brand}<div class="tag">${M.title}</div><div class="sub">Sawal ${k + 1} / ${QS.length}</div></div>`;
     h += `<div class="bar"><i style="width:${prog}%"></i></div>`;
     h += `<div class="timer"><div class="ring"><svg width="190" height="190"><circle cx="95" cy="95" r="85" stroke="rgba(255,255,255,.12)" stroke-width="12" fill="none"/><circle cx="95" cy="95" r="85" stroke="${rev ? '#5fe0a0' : '#e2bd63'}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - (rev ? 1 : frac))}"/></svg>${rev ? '✓' : left}</div></div>`;
-    h += `<div class="card" style="opacity:${a};transform:scale(${.96 + .04 * a})"><div class="q">${esc(q.q)}</div>${q.ar ? `<div class="ar">${esc(q.ar)}</div>` : ''}${rev ? `<div class="refin" style="opacity:${ease((lt - ASK) / .4)}">${esc(q.ref)}</div>` : ''}</div>`;
-    const top = q.ar ? 1190 : 1040;
+    h += `<div class="card" style="opacity:${a};transform:scale(${.96 + .04 * a})"><div class="q">${esc(q.q)}</div>${q.ar ? `<div class="ar" style="font-size:${arSize(q.ar)}px">${esc(q.ar)}</div>` : ''}${rev ? `<div class="refin" style="opacity:${ease((lt - ASK) / .4)}">${esc(q.ref)}</div>` : ''}</div>`;
+    let top = optTop[k];
+    if (top == null) {
+      // place the options under the question card (measured once, before the answer line appears)
+      app.innerHTML = h; const cd = app.querySelector('.card');
+      top = optTop[k] = Math.max(q.ar ? 1190 : 1040, cd.offsetTop + cd.offsetHeight + 60);
+    }
     h += `<div class="opts" style="top:${top}px">` + q.opts.map((o, i) => {
       const d = Math.min(Math.max((lt - .25 - i * .12) / .35, 0), 1);
       const cls = rev ? (i === q.ans ? ' ok' : ' dim') : '';
-      return `<div class="opt${cls}" style="opacity:${rev && i !== q.ans ? .35 : d};transform:translateX(${(1 - ease(d)) * 60}px)${rev && i === q.ans ? ' scale(' + (1 + .04 * Math.sin(Math.min((lt - ASK) / .4, 1) * Math.PI)) + ')' : ''}"><b>${'ABCD'[i]}</b>${esc(o)}</div>`;
+      return `<div class="opt${cls}" style="opacity:${rev && i !== q.ans ? .35 : d};transform:translateX(${(1 - ease(d)) * 60}px)${rev && i === q.ans ? ' scale(' + (1 + .04 * Math.sin(Math.min((lt - ASK) / .4, 1) * Math.PI)) + ')' : ''}"><b>${'ABCD'[i]}</b><span style="font-size:${fit(o)}px">${esc(o)}</span></div>`;
     }).join('') + '</div>';
     h += `<div class="foot">Score comment mein likho <b>(X/${QS.length})</b></div>`;
   } else {
