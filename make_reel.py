@@ -14,9 +14,25 @@ import audio
 FPS = 15
 CHROME = os.environ.get('CHROME_PATH', '/usr/bin/google-chrome')
 SITE = 'zikartone.netlify.app'
-import bank
+import bank, topics
 SCHEDULE = bank.year()
 BY_DATE = {d['date']: d for d in SCHEDULE}
+
+# Mixed reels from 5 Dec 2026: Surah quiz Mon/Wed/Fri/Sun, Prophets Tue, Duas Thu, Seerah Sat (Pakistan date).
+MIX_FROM = datetime.date(2026, 12, 5)
+WEEK = {0: 'surah', 1: 'prophets', 2: 'surah', 3: 'duas', 4: 'surah', 5: 'seerah', 6: 'surah'}
+def kind_of(d):
+    return 'surah' if d < MIX_FROM else WEEK[d.weekday()]
+def number_of(d):
+    """Running number per series (Guess the Surah #12, Prophets Quiz #3 ...)."""
+    k = kind_of(d); start = datetime.date.fromisoformat(SCHEDULE[0]['date'])
+    return sum(1 for i in range((d - start).days + 1) if kind_of(start + datetime.timedelta(days=i)) == k)
+def topic_day(d):
+    k = kind_of(d)
+    if k == 'surah':
+        day = dict(BY_DATE[d.isoformat()]); day['no'] = number_of(d); day['kind'] = 'surah'; return day
+    no = number_of(d)
+    return {'date': d.isoformat(), 'no': no, 'kind': k, 'questions': topics.build(k, (no - 1) * 8, seed=no)}
 
 HOOKS = [
     "Guess the Surah! 🌙\n8 sawal, har sawal ke liye sirf 8 second. Kitne sahi bata sakte ho?",
@@ -30,13 +46,19 @@ HOOKS = [
 TAGS = "#guessthesurah #quranquiz #islamicquiz #quran #zikartone #muslimreels #islamicreels #quranlover"
 
 def caption(day):
-    hook = HOOKS[(day['no'] - 1) % len(HOOKS)]
-    return (f"{hook}\n\nComment mein apna score likho (X/8) 👇\n"
-            f"Us dost ko tag karo jo Qur'an aap se zyada jaanta hai!\n\n"
-            f"Qur'an Urdu tarjume ke saath, Hadith aur Duas, sab free: {SITE}\n\n{TAGS}")
+    k = day.get('kind', 'surah')
+    if k == 'surah':
+        hook, tags, friend = HOOKS[(day['no'] - 1) % len(HOOKS)], TAGS, "Us dost ko tag karo jo Qur'an aap se zyada jaanta hai!"
+    else:
+        T = topics.TYPES[k]; hook, tags, friend = T['hooks'][(day['no'] - 1) % len(T['hooks'])], T['tags'], "Us dost ko tag karo jo yeh quiz aap se behtar karega!"
+    return (f"{hook}\n\nComment mein apna score likho (X/8) 👇\n{friend}\n\n"
+            f"Qur'an Urdu tarjume ke saath, Hadith aur Duas, sab free: {SITE}\n\n{tags}")
 
 def title(day):
-    return f"Guess the Surah #{day['no']} | Qur'an Quiz 🌙 #Shorts"
+    k = day.get('kind', 'surah')
+    if k == 'surah':
+        return f"Guess the Surah #{day['no']} | Qur'an Quiz 🌙 #Shorts"
+    return f"{topics.TYPES[k]['short']} #{day['no']} | Islamic Quiz 🌙 #Shorts"
 
 def render(day, out_mp4):
     from playwright.sync_api import sync_playwright
@@ -46,6 +68,10 @@ def render(day, out_mp4):
         b = p.chromium.launch(executable_path=CHROME if os.path.exists(CHROME) else None, args=['--no-sandbox', '--allow-file-access-from-files'])
         pg = b.new_page(viewport={'width': 1080, 'height': 1920})
         pg.add_init_script('window.QUIZ = ' + json.dumps(quiz, ensure_ascii=False))
+        k = day.get('kind', 'surah')
+        if k != 'surah':
+            T = topics.TYPES[k]
+            pg.add_init_script('window.QMETA = ' + json.dumps({'title': T['title'], 'big': T['big'], 'bg': T['bg']}))
         pg.goto('file://' + os.path.join(ROOT, 'assets', 'template.html'))
         pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(600)
         total = pg.evaluate('window.TOTAL')
@@ -62,13 +88,14 @@ def render(day, out_mp4):
 
 def make(date_str):
     day = BY_DATE.get(date_str)
+    if day: day = topic_day(datetime.date.fromisoformat(date_str))
     if not day:
         print(f'No reel scheduled for {date_str} (schedule runs {SCHEDULE[0]["date"]} to {SCHEDULE[-1]["date"]}).'); return None
     os.makedirs(os.path.join(ROOT, 'out'), exist_ok=True)
     base = os.path.join(ROOT, 'out', date_str)
     render(day, base + '.mp4')
     open(base + '.txt', 'w', encoding='utf8').write(caption(day))
-    json.dump({'date': date_str, 'no': day['no'], 'title': title(day), 'caption': caption(day)}, open(base + '.json', 'w', encoding='utf8'), ensure_ascii=False)
+    json.dump({'date': date_str, 'no': day['no'], 'kind': day['kind'], 'title': title(day), 'caption': caption(day)}, open(base + '.json', 'w', encoding='utf8'), ensure_ascii=False)
     print('made', base + '.mp4')
     return base
 

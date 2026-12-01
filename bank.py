@@ -123,7 +123,7 @@ def verify(sched):
     return bad
 
 START = datetime.date(2026, 12, 1)
-DAYS = 365
+DAYS = 3650   # ten years: 1 Dec 2026 to 27 Nov 2036
 
 def year():
     """The full schedule, checked. Stops with an error if any question fails the check."""
