@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:AN;src:url(fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:P;font-weight:400;src:url(fonts/poppins-latin-400-normal.woff2)}
+@font-face{font-family:P;font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2)}
+@font-face{font-family:P;font-weight:800;src:url(fonts/poppins-latin-800-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0d171c;font-family:P,'Noto Color Emoji',sans-serif;color:#efe6d2}
+canvas{position:absolute;inset:0}
+.emo{font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
+#hdr{position:absolute;top:58px;left:64px;right:64px;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:23px;letter-spacing:.14em;text-transform:uppercase;color:rgba(239,230,210,.62)}
+#hdr span{flex:1}#hdr span:nth-child(2){text-align:center}#hdr span:nth-child(3){text-align:right}
+#rule{position:absolute;top:100px;left:64px;right:64px;height:2px;background:rgba(239,230,210,.16)}
+#head{position:absolute;top:170px;left:64px;right:64px}
+#head .h{font-family:AN,P,sans-serif;text-transform:uppercase;font-size:118px;line-height:1.02;color:#efe6d2;letter-spacing:.005em}
+#head .h b{font-weight:400;color:var(--acc)}
+#head .h i{font-style:normal;opacity:.22}
+#head .s{margin-top:22px;font-size:30px;color:rgba(239,230,210,.6);font-weight:600;letter-spacing:.02em}
+#tagbox{position:absolute;padding:12px 22px;border:3px solid var(--acc);background:rgba(10,14,16,.6);font-family:AN,P;font-size:40px;color:#efe6d2;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+#obj{position:absolute;font-size:170px;line-height:1;filter:drop-shadow(0 0 40px var(--glow))}
+#sub{position:absolute;left:0;right:0;top:1500px;text-align:center}
+#sub div{display:inline-block;padding:14px 22px;background:rgba(8,12,14,.72);border-radius:6px;font-weight:800;font-size:54px;letter-spacing:.005em;max-width:940px}
+#sub w{padding:2px 8px;border-radius:4px}
+#sub w.on{background:var(--acc);color:#141414}
+#prog{position:absolute;left:64px;right:64px;top:1640px;height:6px;background:rgba(239,230,210,.14);border-radius:4px}
+#prog i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:4px}
+#end{position:absolute;left:64px;right:64px;top:820px;text-align:center}
+#end .cta{display:inline-block;padding:24px 46px;border:4px solid var(--acc);font-family:AN,P;font-size:72px;color:var(--acc);text-transform:uppercase;background:rgba(8,12,14,.55)}
+#end .src{margin-top:40px;font-size:32px;color:rgba(239,230,210,.7);font-weight:600}
+#end .who{margin-top:44px;font-weight:800;font-size:40px;letter-spacing:.04em}
+#end .app{margin-top:14px;font-size:30px;color:rgba(239,230,210,.6)}
+</style></head>
+<body>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="hdr"><span>Zikartone</span><span id="ttl"></span><span id="part"></span></div>
+<div id="rule"></div>
+<div id="stage"></div>
+<div id="sub"></div>
+<div id="prog"><i></i></div>
+<script>
+const S = window.STORY;
+const TH = {
+  fire:  {acc:'#e8913f', glow:'rgba(255,150,60,.55)', bgT:'#2a1c18', bgB:'#0f0907', light:'rgba(255,170,110,', floor:'#3a2318'},
+  night: {acc:'#e8a64f', glow:'rgba(255,200,120,.5)', bgT:'#1d2c35', bgB:'#0b1216', light:'rgba(170,215,230,', floor:'#24343b'},
+  green: {acc:'#e3ad55', glow:'rgba(255,215,140,.5)', bgT:'#1a2f2b', bgB:'#0a1412', light:'rgba(180,230,210,', floor:'#21382f'},
+  dawn:  {acc:'#ec9a5c', glow:'rgba(255,190,140,.5)', bgT:'#2b2532', bgB:'#100d13', light:'rgba(255,215,190,', floor:'#3a2f36'}
+}[S.theme];
+document.body.style.setProperty('--acc', TH.acc); document.body.style.setProperty('--glow', TH.glow);
+// segments: 0 hook, 1 intro, 2..NP+1 points, NP+2 end
+const segs = S.durs.slice(), starts = []; let acc = 0; segs.forEach(d => { starts.push(acc); acc += d; });
+window.TOTAL = acc;
+const NP = S.points.length;
+document.getElementById('ttl').textContent = S.short || S.hook[0];
+const cv = document.getElementById('cv'), g = cv.getContext('2d');
+const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function rnd(i){ const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+// ---------- scene painting ----------
+function figure(x, y, h, sway, cap){
+  // faceless figure in a long robe, soft 3D shading
+  const w = h * .26;
+  g.save(); g.translate(x, y); g.rotate(sway);
+  g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.ellipse(0, 0, w * 1.1, w * .22, 0, 0, 7); g.fill();
+  const rg = g.createLinearGradient(-w, 0, w, 0);
+  rg.addColorStop(0, '#0c1012'); rg.addColorStop(.55, '#1f272b'); rg.addColorStop(1, '#0a0d0f');
+  g.fillStyle = rg; g.beginPath();
+  g.moveTo(-w * .62, 0); g.lineTo(-w * .5, -h * .62); g.quadraticCurveTo(-w * .55, -h * .78, -w * .3, -h * .8);
+  g.lineTo(w * .3, -h * .8); g.quadraticCurveTo(w * .55, -h * .78, w * .5, -h * .62); g.lineTo(w * .62, 0); g.closePath(); g.fill();
+  // arms
+  g.strokeStyle = '#14191c'; g.lineWidth = w * .18; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(-w * .46, -h * .7); g.lineTo(-w * .52, -h * .4); g.stroke();
+  g.beginPath(); g.moveTo(w * .46, -h * .7); g.lineTo(w * .52, -h * .4); g.stroke();
+  // head
+  const hr = w * .26, hy = -h * .8 - hr * 1.05;
+  const hg = g.createRadialGradient(-hr * .3, hy - hr * .3, hr * .2, 0, hy, hr * 1.1);
+  hg.addColorStop(0, '#2c3337'); hg.addColorStop(1, '#0d1113');
+  g.fillStyle = hg; g.beginPath(); g.arc(0, hy, hr, 0, 7); g.fill();
+  if (cap){ g.fillStyle = '#e9e2d3'; g.beginPath(); g.ellipse(0, hy - hr * .35, hr * .98, hr * .62, 0, Math.PI, 0); g.fill(); }
+  g.restore();
+}
+function bg(t, seg){
+  const gr = g.createLinearGradient(0, 0, 0, 1920);
+  gr.addColorStop(0, TH.bgT); gr.addColorStop(1, TH.bgB);
+  g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920);
+  // floor plane
+  const fy = 1240;
+  const fl = g.createLinearGradient(0, fy - 40, 0, 1920);
+  fl.addColorStop(0, 'rgba(0,0,0,0)'); fl.addColorStop(.12, TH.floor); fl.addColorStop(1, TH.bgB);
+  g.fillStyle = fl; g.fillRect(0, fy - 40, 1080, 1920 - fy + 40);
+  // spotlight cone from the top
+  const sx = 540 + Math.sin(t * .2) * 20;
+  g.save(); g.globalCompositeOperation = 'lighter';
+  const cg = g.createLinearGradient(0, 300, 0, fy + 60);
+  cg.addColorStop(0, TH.light + '0)'); cg.addColorStop(1, TH.light + '.10)');
+  g.fillStyle = cg; g.beginPath(); g.moveTo(sx - 70, 300); g.lineTo(sx + 70, 300); g.lineTo(sx + 360, fy + 60); g.lineTo(sx - 360, fy + 60); g.closePath(); g.fill();
+  const pool = g.createRadialGradient(sx, fy + 40, 10, sx, fy + 40, 420);
+  pool.addColorStop(0, TH.light + '.22)'); pool.addColorStop(1, TH.light + '0)');
+  g.fillStyle = pool; g.beginPath(); g.ellipse(sx, fy + 40, 440, 110, 0, 0, 7); g.fill();
+  // dust in the light
+  for (let i = 0; i < 46; i++){
+    const life = 14 + rnd(i) * 10, ph = ((t + rnd(i + 5) * life) % life) / life;
+    const x = sx - 250 + rnd(i + 9) * 500 + Math.sin(t * .4 + i) * 20, y = fy - ph * 900;
+    g.fillStyle = TH.light + (Math.sin(ph * Math.PI) * .35).toFixed(3) + ')';
+    g.beginPath(); g.arc(x, y, 1.2 + rnd(i + 3) * 2.2, 0, 7); g.fill();
+  }
+  g.restore();
+  // figures
+  const sway = Math.sin(t * .7) * .006;
+  if (seg === NP + 2){ figure(540, fy + 40, 470, sway, true); }
+  else if (seg === 1){ for (let k = 0; k < 5; k++) figure(300 + k * 120, fy + 40 - Math.abs(k - 2) * 8, 330 - Math.abs(k - 2) * 20, sway * (k % 2 ? -1 : 1), true); }
+  else { figure(380, fy + 40, 470, sway, true); }
+  // vignette
+  const vg = g.createRadialGradient(540, 980, 320, 540, 960, 1200);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.62)');
+  g.fillStyle = vg; g.fillRect(0, 0, 1080, 1920);
+}
+
+// ---------- text ----------
+const stage = document.getElementById('stage'), sub = document.getElementById('sub');
+function headHTML(text, accentLast){
+  const ws = text.split(' '); const cut = accentLast ? Math.max(1, ws.length - accentLast) : ws.length;
+  return ws.map((w, i) => `<span data-i="${i}">${i >= cut ? '<b>' + esc(w) + '</b>' : esc(w)}</span>`).join(' ');
+}
+function fitHead(){
+  const h = document.querySelector('#head .h'); if (!h) return;
+  let fs = 118; h.style.fontSize = fs + 'px';
+  while (h.offsetHeight > 400 && fs > 64){ fs -= 6; h.style.fontSize = fs + 'px'; }
+}
+let built = -1;
+function build(seg){
+  if (seg === built) return; built = seg;
+  let head = '', small = '', tag = '', obj = '';
+  if (seg === 0){ head = S.hook[0] + ' ' + S.hook[1]; small = S.badge; obj = S.icon; }
+  else if (seg === 1){ head = S.hook[0] + ' ' + S.hook[1]; small = S.badge; }
+  else if (seg <= NP + 1){ const p = S.points[seg - 2]; head = (seg - 1) + '. ' + p[1]; small = S.hook[0] + ' ' + S.hook[1]; obj = p[0]; tag = p[3] || ''; }
+  if (seg <= NP + 1){
+    const accN = seg === 0 || seg === 1 ? S.hook[1].split(' ').length : 0;
+    stage.innerHTML = `<div id="head"><div class="h">${headHTML(head, accN)}</div><div class="s">${esc(small)}</div></div>` +
+      (obj ? `<div id="obj" class="emo">${obj}</div>` : '') + (tag ? `<div id="tagbox">${esc(tag)}</div>` : '');
+    fitHead();
+  } else {
+    stage.innerHTML = `<div id="head"><div class="h">${headHTML(S.end, 0)}</div></div>
+      <div id="end"><div class="cta">${esc(S.cta)}</div><div class="src">${esc(S.source)}</div>
+      <div class="who">@zikartone.official</div><div class="app">Zikartone app: ${esc(S.site)}</div></div>`;
+    fitHead();
+  }
+  document.getElementById('part').textContent = seg >= 2 && seg <= NP + 1 ? `Part ${seg - 1}/${NP}` : seg === NP + 2 ? 'End' : 'Hadith';
+  // karaoke subtitle words for this segment
+  const line = seg === 0 ? '' : seg === 1 ? S.intro : seg <= NP + 1 ? S.points[seg - 2][1] : S.end;
+  sub.dataset.words = JSON.stringify(line ? line.split(' ') : []);
+}
+const lead = [.55, .35].concat(Array(NP).fill(.55)).concat([.3]);
+window.render = function(t){
+  let seg = 0; for (let i = 0; i < starts.length; i++) if (t >= starts[i]) seg = i;
+  const lt = t - starts[seg], d = segs[seg];
+  bg(t, seg); build(seg);
+  document.querySelector('#prog i').style.width = (t / TOTAL * 100).toFixed(2) + '%';
+  // slow push-in and fade between scenes
+  const fin = ease(lt / .45);
+  stage.style.opacity = fin; stage.style.transform = `translateY(${(1 - fin) * 24}px)`;
+  const h = document.querySelector('#head .h');
+  if (h){ // headline words appear one by one
+    const sp = h.querySelectorAll('span'), n = sp.length, k = Math.min(n, Math.floor(lt / .12) + 1);
+    sp.forEach((s, i) => s.style.opacity = i < k ? 1 : .15);
+  }
+  const o = document.getElementById('obj'), tb = document.getElementById('tagbox');
+  if (o){
+    const ox = 700, oy = 1060;
+    const k = ease((lt - .25) / .6);
+    o.style.left = (ox - 85) + 'px'; o.style.top = (oy - 85 + Math.sin(t * 1.6) * 8) + 'px';
+    o.style.opacity = k; o.style.transform = `scale(${.6 + .4 * k})`;
+    if (tb){ tb.style.left = '560px'; tb.style.top = '820px'; tb.style.opacity = ease((lt - .5) / .4); }
+  }
+  // karaoke subtitles: 3 to 4 words at a time, current word in a box
+  const words = JSON.parse(sub.dataset.words || '[]');
+  if (!words.length){ sub.innerHTML = ''; return; }
+  const talk = Math.max(.6, d - lead[seg] - .45), p = (lt - lead[seg]) / talk;
+  const cur = Math.min(words.length - 1, Math.max(0, Math.floor(p * words.length)));
+  const G = words.length > 9 ? 4 : 3, gs = Math.floor(cur / G) * G;
+  const grp = words.slice(gs, gs + G);
+  sub.innerHTML = p < 0 ? '' : '<div>' + grp.map((w, i) => `<w class="${gs + i === cur ? 'on' : ''}">${esc(w)}</w>`).join(' ') + '</div>';
+};
+</script>
+</body></html>
