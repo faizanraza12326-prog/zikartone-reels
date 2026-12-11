@@ -9,6 +9,10 @@ on:
         description: 'Date to post (YYYY-MM-DD). Leave empty for today.'
         required: false
 
+concurrency:
+  group: reels-pages
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pages: write
