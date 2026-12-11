@@ -37,7 +37,6 @@ canvas{position:absolute;inset:0}
 <div id="rule"></div>
 <div id="stage"></div>
 <div id="sub"></div>
-<div id="prog"><i></i></div>
 <script>
 const S = window.STORY;
 const TH = {
@@ -156,7 +155,6 @@ window.render = function(t){
   let seg = 0; for (let i = 0; i < starts.length; i++) if (t >= starts[i]) seg = i;
   const lt = t - starts[seg], d = segs[seg];
   bg(t, seg); build(seg);
-  document.querySelector('#prog i').style.width = (t / TOTAL * 100).toFixed(2) + '%';
   // slow push-in and fade between scenes
   const fin = ease(lt / .45);
   stage.style.opacity = fin; stage.style.transform = `translateY(${(1 - fin) * 24}px)`;
