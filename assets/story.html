@@ -174,8 +174,12 @@ window.render = function(t){
   // karaoke subtitles: 3 to 4 words at a time, current word in a box
   const words = JSON.parse(sub.dataset.words || '[]');
   if (!words.length){ sub.innerHTML = ''; return; }
-  const talk = Math.max(.6, d - lead[seg] - .45), p = (lt - lead[seg]) / talk;
-  const cur = Math.min(words.length - 1, Math.max(0, Math.floor(p * words.length)));
+  // follow the real voice: how long this line is actually spoken (from make_story), not the scene length
+  const talk = Math.max(.6, (S.talks && S.talks[seg]) || (d - lead[seg] - .45)), p = (lt - lead[seg]) / talk;
+  // longer words take longer to say
+  const wl = words.map(w => w.length + 2), wt = wl.reduce((a, b) => a + b, 0);
+  let cur = 0, run = 0; for (let k = 0; k < words.length; k++){ run += wl[k] / wt; if (p < run){ cur = k; break; } cur = k; }
+  cur = Math.min(words.length - 1, Math.max(0, cur));
   const G = words.length > 9 ? 4 : 3, gs = Math.floor(cur / G) * G;
   const grp = words.slice(gs, gs + G);
   sub.innerHTML = p < 0 ? '' : '<div>' + grp.map((w, i) => `<w class="${gs + i === cur ? 'on' : ''}">${esc(w)}</w>`).join(' ') + '</div>';
