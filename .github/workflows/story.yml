@@ -42,6 +42,8 @@ jobs:
           bash setup_assets.sh
       - name: Make the story reel
         id: make
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python make_story.py ${{ github.event.inputs.date && format('--date {0}', github.event.inputs.date) || '' }}
       - name: Keep a copy (downloadable for 30 days)
         if: steps.make.outputs.base
