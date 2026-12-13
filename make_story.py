@@ -4,9 +4,10 @@
     python make_story.py --date 2026-12-12
     python make_story.py --id arsh-7        # one story by id (for previews)
 
-Writes out/<date>-story.mp4, .txt (caption) and .json (title etc.). The voice is Microsoft's free Urdu
-neural voice through the edge-tts package; it needs internet (works on GitHub Actions).
-If the voice cannot be made the script stops, so a reel without voice is never posted.
+Writes out/<date>-story.mp4, .txt (caption) and .json (title etc.). The voice is Gemini text-to-speech
+(gemini_tts.py, a human-sounding Urdu narrator with a mood for every line) when the GEMINI_API_KEY secret is set,
+otherwise Microsoft's free Urdu neural voice (edge-tts). Both need internet (they work on GitHub Actions).
+If no voice can be made the script stops, so a reel without voice is never posted.
 Set STORY_SILENT=1 to make a preview without voice (timings are estimated)."""
 import argparse, asyncio, datetime, json, os, shutil, subprocess, sys
 import numpy as np
@@ -16,7 +17,7 @@ sys.path.insert(0, ROOT)
 import audio, stories
 from make_reel import SITE, CHROME, pk_today
 
-FPS = 15
+FPS = 30                                      # 30 real frames a second: smooth motion, no judder
 START = datetime.date(2026, 12, 12)          # first story reel
 VOICE = os.environ.get('STORY_VOICE', 'ur-PK-AsadNeural')
 RATE = os.environ.get('STORY_RATE', '-4%')
@@ -58,13 +59,67 @@ MINS = {'hook': 3.0, 'intro': 4.0, 'point': 2.8, 'end': 5.0}
 def voice_lines(s):
     return [('hook', s['hook_u']), ('intro', s['intro'][1])] + [('point', p[2]) for p in s['points']] + [('end', s['end'][1])]
 
+# how each line should feel: the story's theme sets the mood, a few words in a point can change it
+MOOD = {
+    'fire': {'hook': 'Tense, low and gripping, like the cold open of a suspense documentary. Slow, with heavy pauses.',
+             'intro': 'Serious and grave, slowly building tension.',
+             'point': 'Serious and heavy, every warning lands with weight. Slightly slower.',
+             'end': 'Softer now and caring, a sincere call to repent, ending with hope.'},
+    'night': {'hook': 'Hushed and moving, full of wonder, almost a whisper at first.',
+              'intro': 'Gentle and heartfelt storytelling.',
+              'point': 'Soft, warm and tender, full of mercy.',
+              'end': 'Warm and hopeful, with a slight smile in the voice.'},
+    'green': {'hook': 'Bright, curious and inviting, like sharing exciting good news with a friend.',
+              'intro': 'Friendly and upbeat.',
+              'point': 'Friendly, warm and encouraging.',
+              'end': 'Cheerful and motivating, smiling.'},
+    'dawn': {'hook': 'Calm but striking, with awe in the voice.',
+             'intro': 'Calm, reverent and clear.',
+             'point': 'Steady, reverent and encouraging.',
+             'end': 'Peaceful, warm and gentle.'},
+}
+TENSE = ('azaab', 'azab', 'jahannam', 'aag', 'qabr', 'gunah', 'zina', 'sood', 'jhoot', 'halaak', 'saza', 'dard', 'khatra')
+HAPPY = ('jannat', 'maghfirat', 'rahmat', 'khushi', 'inaam', 'ajar', 'ajr', 'muskura', 'barkat', 'sadqa', 'nijaat')
+
+def moods(s):
+    out = []
+    roman = [s['hook'] and ' '.join(s['hook']), s['intro'][0]] + [p[1] for p in s['points']] + [s['end'][0]]
+    for (kind, _), r in zip(voice_lines(s), roman):
+        st = MOOD.get(s['theme'], MOOD['dawn'])[kind]
+        low = (r or '').lower()
+        if kind == 'point' and any(w in low for w in TENSE) and s['theme'] != 'fire':
+            st = 'Serious and heavy, this line is a warning. Slower, lower voice.'
+        elif kind == 'point' and any(w in low for w in HAPPY) and s['theme'] == 'fire':
+            st = 'Relieved and warm, this line is good news.'
+        out.append(st)
+    return out
+
+def speakable(t):
+    return t.replace('ﷺ', ' صلی اللہ علیہ وسلم ').replace('  ', ' ').strip()
+
+def gemini_voice(s):
+    import gemini_tts
+    items = [(speakable(t), st) for (_, t), st in zip(voice_lines(s), moods(s))]
+    out = []
+    for x, sr in gemini_tts.lines(items):
+        if sr != audio.SR:
+            x = np.interp(np.arange(int(len(x) * audio.SR / sr)) * sr / audio.SR, np.arange(len(x)), x).astype(np.float32)
+        out.append(x)
+    return out
+
 def build_voice(s, work):
     import sfx
     silent = os.environ.get('STORY_SILENT') == '1'
     segs = []
+    gv = None
+    if not silent and os.environ.get('GEMINI_API_KEY'):
+        try: gv = gemini_voice(s)
+        except Exception as e: print('Gemini voice not available, using the Microsoft voice:', e, flush=True)
     for i, (kind, text) in enumerate(voice_lines(s)):
         if silent:
             v, n = None, max(1.2, len(text) * 0.075)
+        elif gv:
+            v = gv[i]; n = len(v) / audio.SR
         else:
             mp3 = os.path.join(work, f'v{i}.mp3'); tts(text, mp3)
             v = to_wav(mp3, mp3[:-4] + '.wav'); n = len(v) / audio.SR
@@ -75,7 +130,7 @@ def build_voice(s, work):
     def add(buf, at, x, gain):
         st = max(0, int(at * audio.SR)); buf[st:st + len(x)] += x[:len(buf) - st] * gain
     # like cinematic story reels: a deep drone under everything, one boom at the start, soft whooshes between scenes
-    add(fx, 0, sfx.ambience(total, s['theme']), .55)
+    add(fx, 0, sfx.ambience(total, s['theme']), .26)     # quieter background bed
     t = 0
     for kind, v, d in segs:
         if kind == 'hook':
@@ -90,9 +145,9 @@ def build_voice(s, work):
         t += d
     # duck the effects a little while the voice speaks
     env = np.convolve(np.abs(voice), np.ones(4410) / 4410, mode='same')
-    duck = 1 - .3 * np.clip(env / (env.max() + 1e-9) * 4, 0, 1)
+    duck = 1 - .5 * np.clip(env / (env.max() + 1e-9) * 4, 0, 1)
     voice = voice / (np.abs(voice).max() + 1e-9) if np.abs(voice).max() > 0 else voice
-    buf = voice * .85 + fx / (np.abs(fx).max() + 1e-9) * .55 * duck
+    buf = voice * .9 + fx / (np.abs(fx).max() + 1e-9) * .36 * duck
     buf /= (np.abs(buf).max() + 1e-9); buf *= .9
     raw, wav = os.path.join(work, 'mix.raw.wav'), os.path.join(work, 'mix.wav')
     import wave
@@ -120,7 +175,7 @@ def render(s, out_mp4):
             pg.screenshot(path=os.path.join(work, f'{i:05d}.jpg'), type='jpeg', quality=88)
         b.close()
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(work, '%05d.jpg'), '-i', wav,
-                    '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
+                    '-vf', 'format=yuv420p', '-r', str(FPS), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
                     '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-ac', '2', '-shortest', '-movflags', '+faststart', '-use_editlist', '0', out_mp4], check=True)
     shutil.rmtree(work, ignore_errors=True)
     return sum(durs)

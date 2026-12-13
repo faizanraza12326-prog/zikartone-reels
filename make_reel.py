@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 import audio
 
-FPS = 15
+FPS = 30
 CHROME = os.environ.get('CHROME_PATH', '/usr/bin/google-chrome')
 SITE = 'zikartone.netlify.app'
 import bank, topics
