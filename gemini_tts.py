@@ -1,10 +1,9 @@
 """Human-sounding Urdu voice for story reels with Gemini text-to-speech.
 
 Needs the GitHub secret GEMINI_API_KEY. Every line of the reel gets its own mood (tense, warm, friendly...)
-through a style note, and the whole reel is made in ONE request (the free tier allows only a few TTS
-requests a day). The audio is then cut back into the reel's lines at the long pauses between them.
-If that does not work, each line is asked for separately. If Gemini fails, make_story.py falls back to
-the old Microsoft voice, so a reel is never posted without a voice.
+through a style note. Each line is its own request (7 a day), so every scene gets exactly its own
+audio. If Gemini fails, make_story.py falls back to the old Microsoft voice for the whole reel, so a
+reel is never posted without a voice.
 
 Env: GEMINI_API_KEY, STORY_GEMINI_VOICE (default Charon), STORY_GEMINI_MODEL (default gemini-3.8-flash-tts)."""
 import base64, io, json, os, time, urllib.request, urllib.error, wave
@@ -15,7 +14,8 @@ VOICE = os.environ.get('STORY_GEMINI_VOICE', 'Charon')
 MODELS = [m for m in [os.environ.get('STORY_GEMINI_MODEL'), 'gemini-3.8-flash-tts', 'gemini-2.5-pro-preview-tts'] if m]
 
 BASE = ('Speak in natural, fluent Pakistani Urdu with correct Urdu pronunciation (not Hindi, not Arabic-style), '
-        'like a professional Urdu documentary narrator recording in a studio. Human pacing with natural breaths. ')
+        'like a professional Urdu documentary narrator recording in a studio. Human pacing with natural breaths. '
+        'Short natural pauses only. ')
 
 def _post(body, key, tries=2):
     data = json.dumps(body).encode()
@@ -59,26 +59,6 @@ def _body(model, items):
             'response_format': {'type': 'audio'},
             'generation_config': {'speech_config': [{'voice': VOICE}]}}
 
-def _split(x, sr, n):
-    """Cut the audio into n parts at the n-1 longest pauses (in time order)."""
-    if n == 1: return [x]
-    hop = int(sr * .02); frames = len(x) // hop
-    e = np.array([np.sqrt(np.mean(x[i * hop:(i + 1) * hop] ** 2)) for i in range(frames)])
-    th = max(.008, np.percentile(e, 60) * .12)
-    quiet = e < th; gaps = []; i = 0
-    while i < frames:
-        if quiet[i]:
-            j = i
-            while j < frames and quiet[j]: j += 1
-            if i > 0 and j < frames: gaps.append((j - i, i, j))
-            i = j
-        else: i += 1
-    gaps = sorted(gaps, reverse=True)[:n - 1]
-    if len(gaps) < n - 1 or min(g[0] for g in gaps) * .02 < .3: raise RuntimeError('pauses not found')
-    cuts = sorted(((a + b) // 2) * hop for _, a, b in gaps)
-    parts = np.split(x, cuts)
-    return [_trim(p, sr) for p in parts]
-
 def _trim(p, sr):
     a = np.abs(p); idx = np.where(a > .01)[0]
     if not len(idx): return p
@@ -86,26 +66,23 @@ def _trim(p, sr):
     return p[s:e]
 
 def lines(items):
-    """items: [(urdu_text, style)] -> list of (float32 mono array, sample_rate)."""
+    """items: [(urdu_text, style)] -> list of (float32 mono array, sample_rate).
+
+    One request per line. Asking for the whole reel at once and cutting it at the pauses put the
+    wrong audio under the wrong scene (13 Dec preview), because the narrator also pauses inside
+    lines. A reel has 7 lines, so this is 7 requests a day."""
     key = os.environ.get('GEMINI_API_KEY')
     if not key: raise RuntimeError('GEMINI_API_KEY not set')
     last = None
     for model in MODELS:
         try:
-            # one request for the whole reel, a long pause after each line
-            resp = _post(_body(model, [(t + ' <long pause>', st) for t, st in items]), key)
-            x, sr = _audio(resp)
-            try:
-                parts = _split(x, sr, len(items))
-                print(f'Gemini voice ({model}, {VOICE}): 1 request, {len(parts)} lines', flush=True)
-                return [(p, sr) for p in parts]
-            except Exception as e:
-                print('could not cut the reel audio into lines:', e, '- asking line by line', flush=True)
             out = []
-            for t, st in items:
-                out.append(_audio(_post(_body(model, [(t, st)]), key))); time.sleep(2)
-            print(f'Gemini voice ({model}, {VOICE}): {len(out)} requests', flush=True)
-            return [(_trim(p, sr), sr) for p, sr in out]
+            for i, (t, st) in enumerate(items):
+                if i: time.sleep(2)
+                x, sr = _audio(_post(_body(model, [(t, st)]), key))
+                out.append((_trim(x, sr), sr))
+            print(f'Gemini voice ({model}, {VOICE}): {len(out)} lines, one request each', flush=True)
+            return out
         except Exception as e:
             last = e; print('model', model, 'failed:', e, flush=True)
     raise RuntimeError(f'Gemini voice failed: {last}')

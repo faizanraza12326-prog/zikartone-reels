@@ -61,7 +61,7 @@ def voice_lines(s):
 
 # how each line should feel: the story's theme sets the mood, a few words in a point can change it
 MOOD = {
-    'fire': {'hook': 'Tense, low and gripping, like the cold open of a suspense documentary. Slow, with heavy pauses.',
+    'fire': {'hook': 'Tense, low and gripping, like the cold open of a suspense documentary. Slow and weighty.',
              'intro': 'Serious and grave, slowly building tension.',
              'point': 'Serious and heavy, every warning lands with weight. Slightly slower.',
              'end': 'Softer now and caring, a sincere call to repent, ending with hope.'},
@@ -110,7 +110,7 @@ def gemini_voice(s):
 def build_voice(s, work):
     import sfx
     silent = os.environ.get('STORY_SILENT') == '1'
-    segs = []
+    segs = []; talks = []
     gv = None
     if not silent and os.environ.get('GEMINI_API_KEY'):
         try: gv = gemini_voice(s)
@@ -124,6 +124,7 @@ def build_voice(s, work):
             mp3 = os.path.join(work, f'v{i}.mp3'); tts(text, mp3)
             v = to_wav(mp3, mp3[:-4] + '.wav'); n = len(v) / audio.SR
         segs.append((kind, v, max(MINS[kind], LEAD[kind] + n + TAIL[kind])))
+        talks.append(round(n, 3))
     total = sum(d for _, _, d in segs)
     voice = np.zeros(int((total + 1) * audio.SR), np.float32)
     fx = np.zeros_like(voice)
@@ -154,15 +155,15 @@ def build_voice(s, work):
     with wave.open(raw, 'w') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(audio.SR); w.writeframes((buf * 32000).astype('<i2').tobytes())
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-af', 'loudnorm=I=-14:TP=-1.0:LRA=11', '-ar', '48000', wav], check=True)
-    return [d for _, _, d in segs], wav
+    return [d for _, _, d in segs], talks, wav
 
 def render(s, out_mp4):
     from playwright.sync_api import sync_playwright
     work = os.path.join(ROOT, 'out', '_story'); shutil.rmtree(work, ignore_errors=True); os.makedirs(work)
-    durs, wav = build_voice(s, work)
+    durs, talks, wav = build_voice(s, work)
     data = {'theme': s['theme'], 'hook': s['hook'], 'badge': s['badge'], 'icon': s.get('icon', ICON[s['theme']]),
             'intro': s['intro'][0], 'points': [[p[0], p[1]] for p in s['points']], 'end': s['end'][0],
-            'cta': s['cta'], 'source': s['source'], 'site': SITE, 'durs': durs, 'short': s.get('short', s['hook'][0])}
+            'cta': s['cta'], 'source': s['source'], 'site': SITE, 'durs': durs, 'talks': talks, 'short': s.get('short', s['hook'][0])}
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME if os.path.exists(CHROME) else None, args=['--no-sandbox', '--allow-file-access-from-files'])
         pg = b.new_page(viewport={'width': 1080, 'height': 1920})
