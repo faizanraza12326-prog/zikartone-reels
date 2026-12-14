@@ -2,7 +2,7 @@ name: Daily reel
 
 on:
   schedule:
-    - cron: '0 14 * * *'      # 14:00 UTC = 7:00 PM Pakistan time, every day
+    - cron: '43 13 * * *'     # 13:43 UTC = 6:43 PM Pakistan time. Not on :00, GitHub delays the busy full-hour slot the most
   workflow_dispatch:
     inputs:
       date:

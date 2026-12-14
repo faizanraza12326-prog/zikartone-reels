@@ -2,7 +2,7 @@ name: Story reel
 
 on:
   schedule:
-    - cron: '0 8 * * *'       # 08:00 UTC = 1:00 PM Pakistan time, every day (quiz reel stays at 7 PM)
+    - cron: '37 7 * * *'      # 07:37 UTC = 12:37 PM Pakistan time. Not on :00, GitHub delays the busy full-hour slot the most
   workflow_dispatch:
     inputs:
       date:
