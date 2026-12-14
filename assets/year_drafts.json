@@ -1,1 +1,338 @@
-{}
+{
+ "b6488": {
+  "model": "gemini-3.8-flash",
+  "checker": "gemini-3.5-flash-lite",
+  "script": {
+   "cover": [
+    "JANNAT KITNI QAREEB?",
+    "JOOTAY KA TASMA!"
+   ],
+   "theme": "fire",
+   "post": "Nabi ﷺ ka yeh farman hamare har chote se chote amal ki ahmiyat wazeh karta hai.",
+   "q": "Kya aap ko maloom tha ke Jannat aur Dozakh itni qareeb hain?",
+   "cta": "SHARE KAR KE SAWAB KAMAEN",
+   "tags": "#Bukhari #Hadith #IslamicReminders #Jannat",
+   "beats": [
+    {
+     "scene": "road",
+     "roman": "Kya aap jante hain ke Jannat aur Jahannam aap ke kitne qareeb hain?",
+     "urdu": "کیا آپ جانتے ہیں کہ جنت اور جہنم آپ کے کتنے قریب ہیں؟",
+     "from": "HOOK"
+    },
+    {
+     "scene": "mosque",
+     "roman": "Hazrat Abdullah bin Mas'ud Razi Allahu Anhu se riwayat hai.",
+     "urdu": "حضرت عبداللہ رضی اللہ عنہ سے روایت ہے۔",
+     "from": "Narrated `Abdullah"
+    },
+    {
+     "scene": "garden",
+     "roman": "Nabi ﷺ ne farmaya: Jannat tumhare jootay ke tasme se bhi zyada tumhare qareeb hai.",
+     "urdu": "نبی صلی اللہ علیہ وسلم نے فرمایا: جنت تمہارے جوتے کے تسمے سے بھی زیادہ تمہارے قریب ہے۔",
+     "from": "الجنة اقرب الى احدكم من شراك نعله"
+    },
+    {
+     "scene": "fire",
+     "roman": "Aur farmaya ke isi tarah Dozakh bhi itni hi qareeb hai.",
+     "urdu": "اور فرمایا کہ اسی طرح دوزخ بھی اتنی ہی قریب ہے۔",
+     "from": "والنار مثل ذلك"
+    },
+    {
+     "scene": "time",
+     "roman": "Aik chota sa nek amal ya aik gunah insan ka thikana tay kar sakta hai.",
+     "urdu": "ایک چھوٹا سا نیک عمل یا ایک گناہ انسان کا ٹھکانہ طے کر سکتا ہے۔",
+     "from": "LINK"
+    },
+    {
+     "scene": "light",
+     "roman": "Yeh ahem hadith doosron tak share karein aur comments mein zaroor aagah karein.",
+     "urdu": "یہ اہم حدیث دوسروں تک شیئر کریں اور کمنٹس میں ضرور بتائیں۔",
+     "from": "ENDING"
+    }
+   ]
+  },
+  "check": {
+   "ok": true,
+   "problems": []
+  }
+ },
+ "r413": {
+  "model": "gemini-3.8-flash",
+  "checker": "gemini-3.5-flash-lite",
+  "script": {
+   "cover": [
+    "ALLAH KITNA",
+    "QAREEB AATA HAI?"
+   ],
+   "theme": "night",
+   "post": "Allah Ta'ala ki be-payan rehmat ka yeh Hadith-e-Qudsi sun kar dil umeed se bhar jata hai.",
+   "q": "Kya aapne aaj Allah ki taraf ek qadam barhaya?",
+   "cta": "DOOSRON TAK SHARE KAREIN",
+   "tags": "#HadithQudsi #AllahKiRehmat #UrduBayan #Maghfirat",
+   "beats": [
+    {
+     "scene": "light",
+     "roman": "Kya aap jante hain ke Allah apne bande ki taraf kitni tezi se aata hai?",
+     "urdu": "کیا آپ جانتے ہیں کہ اللہ اپنے بندے کی طرف کتنی تیزی سے متوجہ ہوتا ہے؟",
+     "from": "HOOK"
+    },
+    {
+     "scene": "garden",
+     "roman": "Hazrat Abu Dharr se riwayat hai ke Nabi ﷺ ne farmaya ke Allah Ta'ala farmata hai: Jo shakhs ek neki le kar aayega, us ke liye us jaisi das nekiyan hain ya Main us se bhi zyada doonga.",
+     "urdu": "حضرت ابو ذر سے روایت ہے کہ نبی صلی اللہ علیہ وسلم نے فرمایا کہ اللہ تعالیٰ فرماتا ہے: جو شخص ایک نیکی لائے گا، اس کے لیے اس جیسی دس نیکیاں ہیں یا میں اس سے بھی زیادہ دوں گا۔",
+     "from": "يقول الله عز وجل‏:‏ من جاء بالحسنة، فله عشر أمثالها أو أزيد"
+    },
+    {
+     "scene": "dark",
+     "roman": "Aur jo koi burai le kar aayega, to us ka badla us jaisi ek hi burai hoga ya Main usey maaf farma doonga.",
+     "urdu": "اور جو کوئی برائی لے کر آئے گا، تو اس کا بدلہ اس جیسی ایک ہی برائی ہوگا یا میں اسے معاف فرما دوں گا۔",
+     "from": "ومن جاء بالسيئة، فجزاء سيئة مثلها أوغفر"
+    },
+    {
+     "scene": "road",
+     "roman": "Aur jo shakhs Meri taraf ek balisht qareeb hoga, Main us ki taraf ek haath qareeb ho jaoonga.",
+     "urdu": "اور جو شخص میری طرف ایک بالشت قریب ہوگا، میں اس کی طرف ایک ہاتھ قریب ہو جاؤں گا۔",
+     "from": "ومن تقرب مني شبراً ، تقربت منها ذراعا"
+    },
+    {
+     "scene": "prayer",
+     "roman": "Aur jo Meri taraf ek haath qareeb aayega, Main us ki taraf do haath qareeb ho jaoonga.",
+     "urdu": "اور جو میری طرف ایک ہاتھ قریب آئے گا، میں اس کی طرف دو ہاتھ قریب ہو جاؤں گا۔",
+     "from": "ومن تقرب منى ذراعاً ، تقربت منه باعاً"
+    },
+    {
+     "scene": "light",
+     "roman": "Aur jo Meri taraf chal kar aayega, Main us ki taraf daurh kar aaoonga.",
+     "urdu": "اور جو میری طرف چل کر آئے گا، میں اس کی طرف دوڑ کر آؤں گا۔",
+     "from": "ومن أتاني يمشي ، أتيته هرولة"
+    },
+    {
+     "scene": "night",
+     "roman": "Aur jo Mujh se zameen bhar gunahon ke sath milega, bashart-e-ke us ne shirk na kiya ho, to Main us se utni hi maghfirat ke sath miloonga.",
+     "urdu": "اور جو مجھ سے زمین بھر گناہوں کے ساتھ ملے گا، بشرطیکہ اس نے شرک نہ کیا ہو، تو میں اس سے اتنی ہی مغفرت کے ساتھ ملوں گا۔",
+     "from": "ومن لقينى بقراب الأرض خطيئة لايشرك به شيئاً ، لقيته بمثلها مغفرة"
+    },
+    {
+     "scene": "mosque",
+     "roman": "Allah ki is azeem rehmat se kabhi mayoos na hon, yeh paigham doosron tak zaroor share karein.",
+     "urdu": "اللہ کی اس عظیم رحمت سے کبھی مایوس نہ ہوں، یہ پیغام دوسروں تک ضرور شیئر کریں۔",
+     "from": "ENDING"
+    }
+   ]
+  },
+  "check": {
+   "ok": false,
+   "problems": [
+    {
+     "beat": 4,
+     "issue": "Mistranslation of 'ba'an' (fathom) as 'do haath' (two hands) instead of the proper distance measurement equivalent to a fathom or outstretched arms, though the hadith text in beat 4 correctly says 'ek haath' and beat 5 mistranslates 'ba'an'."
+    },
+    {
+     "beat": 5,
+     "issue": "Mistranslation. The Arabic text says 'zira'an' (one cubit) to 'ba'an' (one fathom / outstretched arms), but the script translates it as 'ek haath' to 'do haath' (two hands), which changes the specific measurement unit of the hadith."
+    }
+   ]
+  }
+ },
+ "b445": {
+  "model": "gemini-3.8-flash",
+  "checker": "gemini-3.5-flash-lite",
+  "script": {
+   "cover": [
+    "MUSALLAY PAR BETHNA",
+    "FARISHTON KI DUA"
+   ],
+   "theme": "dawn",
+   "post": "Namaz ke baad musallay par baithnay ki azeem fazilat janiye. Farishtay aap ke liye kya dua kartay hain?",
+   "q": "Kya aap namaz ke baad kuch der musallay par bethtay hain?",
+   "cta": "SHARE KARAIN",
+   "tags": "#namaz #hadith #urduhadith #deen",
+   "beats": [
+    {
+     "scene": "prayer",
+     "roman": "Kya aap namaz ke foran baad uth jatay hain?",
+     "urdu": "کیا آپ نماز کے فوراً بعد اٹھ جاتے ہیں؟",
+     "from": "HOOK"
+    },
+    {
+     "scene": "mosque",
+     "roman": "Hazrat Abu Huraira رضی اللہ عنہ se riwayat hai ke Nabi ﷺ ne farmaya.",
+     "urdu": "حضرت ابوہریرہ رضی اللہ عنہ سے روایت ہے کہ نبی صلی اللہ علیہ وسلم نے فرمایا۔",
+     "from": "Narrated Abu Huraira: Allah's Messenger (ﷺ) said"
+    },
+    {
+     "scene": "prayer",
+     "roman": "Farishtay tum mein se uss shakhs ke liye dua kartay rehtay hain jab tak wo apnay ussi musallay par baitha rahay jahan uss ne namaz parhi.",
+     "urdu": "فرشتے تم میں سے اس شخص کے لیے دعا کرتے رہتے ہیں جب تک وہ اپنے اسی مصلے پر بیٹھا رہے جہاں اس نے نماز پڑھی۔",
+     "from": "The angels keep on asking Allah's forgiveness for anyone of you, as long as he is at his Musalla (praying place)"
+    },
+    {
+     "scene": "time",
+     "roman": "Jab tak ke wo be-wuzu na ho jaye.",
+     "urdu": "جب تک کہ وہ بے وضو نہ ہو جائے۔",
+     "from": "and he does not pass wind (Hadath)"
+    },
+    {
+     "scene": "light",
+     "roman": "Farishtay dua kartay hain: 'Aye Allah! Is ki maghfirat farma, Aye Allah! Is par rehem farma.'",
+     "urdu": "فرشتے دعا کرتے ہیں: 'اے اللہ! اس کی مغفرت فرما، اے اللہ! اس پر رحم فرما۔'",
+     "from": "They say, 'O Allah! Forgive him, O Allah! be Merciful to him'"
+    },
+    {
+     "scene": "mosque",
+     "roman": "Namaz ke baad thori der musallay par bethiye taakay farishtay aap ke liye dua karein.",
+     "urdu": "نماز کے بعد تھوڑی دیر مصلے پر بیٹھیے تاکہ فرشتے آپ کے لیے دعا کریں۔",
+     "from": "LINK"
+    },
+    {
+     "scene": "prayer",
+     "roman": "Ye pyari baat doosron tak share karein aur comment mein Ameen zaroor likhein.",
+     "urdu": "یہ پیاری بات دوسروں تک شیئر کریں اور کمنٹ میں آمین ضرور لکھیں۔",
+     "from": "ENDING"
+    }
+   ]
+  },
+  "check": {
+   "ok": true,
+   "problems": []
+  }
+ },
+ "b6439": {
+  "model": "gemini-3.8-flash",
+  "checker": "gemini-3.5-flash-lite",
+  "script": {
+   "cover": [
+    "SONE KI WAADI",
+    "INSAAN KI LALACH"
+   ],
+   "theme": "fire",
+   "post": "Insaan ki lalach kab khatam hoti hai? Nabi ﷺ ka yeh farman hamare dil ki asal haqeeqat khol deta hai.",
+   "q": "Kya maal ki bhook kabhi khatam ho sakti hai? Apni raye dein.",
+   "cta": "VIDEO KO ZAROOR SHARE KAREIN",
+   "tags": "#Hadith #Bukhari #UrduReels #Tawbah",
+   "beats": [
+    {
+     "scene": "money",
+     "roman": "Kya insaan ki khwahishat aur lalach kabhi khatam ho sakti hain?",
+     "urdu": "کیا انسان کی خواہشات اور لالچ کبھی ختم ہو سکتی ہیں؟",
+     "from": "HOOK"
+    },
+    {
+     "scene": "desert",
+     "roman": "Nabi ﷺ ne insaan ki fitrat ke baare mein ek nihayat ahem baat samjhayi.",
+     "urdu": "نبی صلی اللہ علیہ وسلم نے انسان کی فطرت کے بارے میں ایک نہایت اہم بات سمجھائی۔",
+     "from": "LINK"
+    },
+    {
+     "scene": "desert",
+     "roman": "Nabi ﷺ ne farmaya: Agar aadam ke bete ke paas sone se bhari ek waadi ho...",
+     "urdu": "نبی صلی اللہ علیہ وسلم نے فرمایا: اگر انسان کے پاس سونے سے بھری ایک وادی ہو...",
+     "from": "لو ان لابن ادم واديا من ذهب"
+    },
+    {
+     "scene": "money",
+     "roman": "Toh woh chahega ke us ke paas aisi do waadiyan ho jayein!",
+     "urdu": "تو وہ چاہے گا کہ اس کے پاس ایسی دو وادیاں ہو جائیں!",
+     "from": "احب ان يكون له واديان"
+    },
+    {
+     "scene": "dark",
+     "roman": "Aur insaan ke munh ko qabr ki mitti ke siwa koi cheez nahi bhar sakti.",
+     "urdu": "اور انسان کے منہ کو قبر کی مٹی کے سوا کوئی چیز نہیں بھر سکتی۔",
+     "from": "ولن يملا فاه الا التراب"
+    },
+    {
+     "scene": "light",
+     "roman": "Aur jo shakhs tauba karta hai, Allah us ki tauba qubool farmata hai.",
+     "urdu": "اور جو شخص توبہ کرتا ہے، اللہ اس کی توبہ قبول فرماتا ہے۔",
+     "from": "ويتوب الله على من تاب"
+    },
+    {
+     "scene": "prayer",
+     "roman": "Is fani duniya ki lalach chhor kar apne Rab ke huzoor tauba karein.",
+     "urdu": "اس فانی دنیا کی لالچ چھوڑ کر اپنے رب کے حضور توبہ کریں۔",
+     "from": "LINK"
+    },
+    {
+     "scene": "mosque",
+     "roman": "Yeh naseehat doosron tak pohanchane ke liye video zaroor share karein.",
+     "urdu": "یہ نصیحت دوسروں تک پہنچانے کے لیے ویڈیو ضرور شیئر کریں۔",
+     "from": "ENDING"
+    }
+   ]
+  },
+  "check": {
+   "ok": true,
+   "problems": []
+  }
+ },
+ "b1150": {
+  "model": "gemini-3.8-flash",
+  "checker": "gemini-3.5-flash-lite",
+  "script": {
+   "cover": [
+    "MASJID MEIN RASSI?",
+    "NABI ﷺ NE KYA KAHA?"
+   ],
+   "theme": "dawn",
+   "post": "Masjid ke do sutoonon ke darmiyan rassi kyun bandhi gayi thi aur Nabi ﷺ ne use dekh kar kya hidayat di?",
+   "q": "Kya aap ko is hadith aur pyari naseehat ka pehle pata tha?",
+   "cta": "SHARE KARAIN",
+   "tags": "#Hadith #Bukhari #Sunnah #Islam",
+   "beats": [
+    {
+     "scene": "prayer",
+     "roman": "Kya ibadat mein khud ko hadd se zyada thakana durust hai?",
+     "urdu": "کیا عبادت میں خود کو حد سے زیادہ تھکانا درست ہے؟",
+     "from": "HOOK"
+    },
+    {
+     "scene": "mosque",
+     "roman": "Hazrat Anas bin Malik bayan karte hain ke Nabi ﷺ ek baar masjid mein dakhil hue.",
+     "urdu": "حضرت انس بن مالک بیان کرتے ہیں کہ نبی صلی اللہ علیہ وسلم ایک بار مسجد میں داخل ہوئے۔",
+     "from": "دخل النبي صلى الله عليه وسلم"
+    },
+    {
+     "scene": "mosque",
+     "roman": "Wahan aap ﷺ ne do sutoonon ke darmiyan ek rassi bandhi hui dekhi.",
+     "urdu": "وہاں آپ صلی اللہ علیہ وسلم نے دو ستونوں کے درمیان ایک رسی تنی ہوئی دیکھی۔",
+     "from": "فاذا حبل ممدود بين الساريتين"
+    },
+    {
+     "scene": "mosque",
+     "roman": "Nabi ﷺ ne daryaft farmaya, \"Yeh rassi kaisi hai?\"",
+     "urdu": "نبی صلی اللہ علیہ وسلم نے دریافت فرمایا: ”یہ رسی کیسی ہے؟“",
+     "from": "فقال \"ما هذا الحبل\""
+    },
+    {
+     "scene": "mosque",
+     "roman": "Logon ne arz kiya, \"Yeh Zainab ki rassi hai, jab woh namaz mein thak jati hain to is se sahara leti hain.\"",
+     "urdu": "لوگوں نے عرض کی: ”یہ زینب کی رسی ہے، جب وہ نماز میں تھک جاتی ہیں تو اس سے لٹک جاتی ہیں۔“",
+     "from": "قالوا هذا حبل لزينب فاذا فترت تعلقت"
+    },
+    {
+     "scene": "mosque",
+     "roman": "Nabi ﷺ ne farmaya, \"Nahi, ise khol do!\"",
+     "urdu": "نبی صلی اللہ علیہ وسلم نے فرمایا: ”نہیں، اسے کھول ڈالو!“",
+     "from": "فقال النبي صلى الله عليه وسلم \"لا، حلوه\""
+    },
+    {
+     "scene": "prayer",
+     "roman": "Aap ﷺ ne farmaya, \"Tum mein se har shakhs ko chahiye ke jab tak taazgi ho namaz parhe, aur jab thak jaye to baith jaye.\"",
+     "urdu": "آپ صلی اللہ علیہ وسلم نے فرمایا: ”تم میں سے ہر شخص کو چاہیے کہ جب تک دل لگے اور تروتازگی ہو نماز پڑھے، اور جب تھک جائے تو بیٹھ جائے۔“",
+     "from": "ليصل احدكم نشاطه، فاذا فتر فليقعد"
+    },
+    {
+     "scene": "light",
+     "roman": "Deen mein aitadaal aur asaani hai, is pyari naseehat ko doosron tak zaroor share karein.",
+     "urdu": "دین میں اعتدال اور آسانی ہے، اس پیاری نصیحت کو دوسروں تک ضرور شیئر کریں۔",
+     "from": "ENDING"
+    }
+   ]
+  },
+  "check": {
+   "ok": true,
+   "problems": []
+  }
+ }
+}
