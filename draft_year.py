@@ -27,8 +27,14 @@ STRICT RULES (religious accuracy comes first):
    These added lines must not make any religious claim that is not in the hadith.
 3. When the Prophet is named write "Nabi ﷺ" (Roman) and "نبی صلی اللہ علیہ وسلم" (Urdu). Never show or describe his
    face or body. For companions write their names as in the text.
-4. If the hadith is mainly a rule (fiqh) without a lesson for daily life, still keep it exact and simple.
-5. Urdu: natural, respectful Pakistani Urdu script (not Hindi words). Roman Urdu: the same sentence in the common
+4. Do NOT add your own explanation, tafseer, consequence or moral claim (e.g. "one small deed can decide your
+   fate") unless the hadith itself says it. Keep every word of the hadith's meaning exact: units, numbers and
+   images exactly as in the text (e.g. dust is "mitti", not "qabr ki mitti"; a fathom/ba' is "baa' (dono baazu
+   phailane jitna)", not "do haath").
+4b. Do not make a separate dull beat like "X se riwayat hai"; weave the narrator into the story line instead.
+    Make the hook beat strong and curious. If the hadith is mainly a rule, keep it exact and simple.
+5. Urdu: natural, respectful Pakistani Urdu script (not Hindi words). Roman Urdu: EXACTLY the same sentence (same
+   meaning, same names) in the common
    Pakistani Roman spelling (e.g. "Nabi ﷺ ne farmaya", "Allah", "jannat", "namaz").
 6. 6 to 10 beats. Beat 1 is the hook. The last beat asks viewers to comment or share. Each beat is 1-2 short sentences.
 7. scene for each beat: one of [{scenes}]. Never use people-focused scenes for women.
