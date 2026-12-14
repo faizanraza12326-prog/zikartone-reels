@@ -37,10 +37,29 @@ ICON = {'fire': '🔥', 'night': '🌙', 'green': '📿', 'dawn': '🕌'}
 
 # ---------- script ----------
 
+def year_bank():
+    """Reviewed year stories (assets/year_stories.json): every item checked against its hadith text."""
+    p = os.path.join(ROOT, 'assets', 'year_stories.json')
+    return json.load(open(p, encoding='utf8')) if os.path.exists(p) else []
+
+def from_v1(s1):
+    raw = stories2.RAW[s1['id']]
+    return dict(id=s1['id'], theme=s1['theme'], source=s1['source'], badge=s1['badge'], cta=s1['cta'], q=s1['q'],
+                tags=s1['tags'], cover=raw['cover'], post=raw['post'], beats=stories2.beats(s1['id']))
+
+def from_year(y):
+    return dict(id=y['id'], theme=y['theme'], source=y['ref'], badge=y['badge'], cta=y['cta'], q=y['q'], tags=y['tags'],
+                cover=y['cover'], post=y['post'], beats=[tuple(b) for b in y['beats']])
+
+def all_stories():
+    """Day 1-32: the 32 first stories, then the reviewed year stories. 365 days in all, then it starts again."""
+    return [from_v1(x) for x in stories.S] + [from_year(y) for y in year_bank()]
+
 def story_for(d):
     n = (d - START).days
     if n < 0: return None, 0
-    return stories.S[n % len(stories.S)], n + 1
+    S = all_stories()
+    return S[n % len(S)], n + 1
 
 MOOD = {
     'fire': ('Tense, low and gripping, like the cold open of a suspense documentary. Slow and weighty.',
@@ -237,21 +256,25 @@ def load_clips():
         by.setdefault(tag, []).append((cid, float(secs), f))
     return by
 
+_FAILS = [0]
 def get_clip(f):
     os.makedirs(CACHE, exist_ok=True)
     p = os.path.join(CACHE, f.replace('/', '_'))
     if os.path.exists(p) and os.path.getsize(p) > 50000: return p
+    if _FAILS[0] >= 6: return None          # the clip site is down: stop trying, the reel falls back quickly
     for k in range(3):
         try:
             req = urllib.request.Request(CLIPS_URL + f, headers={'User-Agent': 'Mozilla/5.0 (zikartone-reels)'})
             with urllib.request.urlopen(req, timeout=120) as r, open(p + '.part', 'wb') as o: shutil.copyfileobj(r, o)
-            os.replace(p + '.part', p); return p
+            os.replace(p + '.part', p); _FAILS[0] = 0; return p
         except Exception as e:
             print('clip download failed', f, e, flush=True); time.sleep(3 * (k + 1))
+    _FAILS[0] += 1
     return None
 
-def pick_clips(s, beats):
-    by = load_clips(); rnd = random.Random(int(hashlib.md5(s['id'].encode()).hexdigest()[:8], 16)); used = set(); out = []
+def pick_clips(s, beats, day=''):
+    # seeded by story AND date: when a story comes round again next year it gets other clips
+    by = load_clips(); rnd = random.Random(int(hashlib.md5((s['id'] + day).encode()).hexdigest()[:8], 16)); used = set(); out = []
     for tag, _, _ in beats:
         pool = [c for c in by[tag] if c[0] not in used] or by[tag]
         c = rnd.choice(pool); used.add(c[0]); out.append(c)
@@ -382,9 +405,9 @@ def mix(x, cut_times, total, theme, path):
 
 # ---------- the reel ----------
 
-def render(s, out_mp4):
+def render(s, out_mp4, day=''):
     work = os.path.join(ROOT, 'out', '_story2'); shutil.rmtree(work, ignore_errors=True); os.makedirs(work)
-    raw = stories2.RAW[s['id']]; beats = stories2.beats(s['id'])
+    beats = s['beats']
     x, spans, how = voice(s, beats, work)
     words, starts = timing(x, beats, spans, work)
     voice_end = LEAD + len(x) / SR
@@ -393,7 +416,7 @@ def render(s, out_mp4):
     cuts = [0.0] + [max(.5, LEAD + st - .12) for st in starts[1:]]
     cuts = [c for i, c in enumerate(cuts) if i == 0 or c > cuts[i - 1] + .8]
     durs = [b - a for a, b in zip(cuts, cuts[1:] + [total])]
-    clips, rnd = pick_clips(s, beats)
+    clips, rnd = pick_clips(s, beats, day)
     clips = clips[:len(cuts)]
     segs, by, got = [], load_clips(), 0
     for i, ((cid, secs, f), d) in enumerate(zip(clips, durs)):
@@ -410,7 +433,7 @@ def render(s, out_mp4):
     lst = os.path.join(work, 'list.txt'); open(lst, 'w').write(''.join(f"file '{p}'\n" for p in segs))
     bg = os.path.join(work, 'bg.mp4')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', bg], check=True)
-    ass = os.path.join(work, 'cap.ass'); build_ass(s, raw['cover'], words, starts, total, ass)
+    ass = os.path.join(work, 'cap.ass'); build_ass(s, s['cover'], words, starts, total, ass)
     wav = os.path.join(work, 'mix.wav'); mix(x, cuts, total, s['theme'], wav)
     fd = fonts_dir(work)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', bg, '-i', wav,
@@ -422,25 +445,24 @@ def render(s, out_mp4):
     return total
 
 def caption(s):
-    raw = stories2.RAW[s['id']]
-    return (f"{raw['post']} {ICON[s['theme']]}\n\n"
+    return (f"{s['post']} {ICON.get(s['theme'], '🌙')}\n\n"
             f"👇 {s['q']}\n🔁 Kisi apne ko bhejo. Neki ka raasta dikhana bhi neki hai.\n\n📚 {s['source']}\n\n"
             f"Qur'an Urdu tarjume ke saath, Hadith aur Duas: {SITE}\n\n" + ' '.join(dict.fromkeys((s['tags'] + ' ' + TAGS).split())))
 
 def title(s):
-    c = ' '.join(stories2.RAW[s['id']]['cover']).title()
+    c = ' '.join(s['cover']).title()
     return f"{c} | {s['badge'].title()} #Shorts"[:100]
 
 def make(date_str=None, sid=None):
     if sid:
-        s = next(x for x in stories.S if x['id'] == sid); no = stories.S.index(s) + 1; date_str = date_str or pk_today().isoformat()
+        S = all_stories(); s = next(x for x in S if x['id'] == sid); no = S.index(s) + 1; date_str = date_str or pk_today().isoformat()
     else:
         s, no = story_for(datetime.date.fromisoformat(date_str))
         if not s:
             print('No story reel before', START); return None
     os.makedirs(os.path.join(ROOT, 'out'), exist_ok=True)
     base = os.path.join(ROOT, 'out', f'{date_str}-story')
-    secs = render(s, base + '.mp4')
+    secs = render(s, base + '.mp4', date_str)
     cap = caption(s)
     open(base + '.txt', 'w', encoding='utf8').write(cap)
     json.dump({'date': f'{date_str}-story', 'no': no, 'kind': 'story', 'id': s['id'], 'title': title(s), 'caption': cap},

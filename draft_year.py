@@ -1,0 +1,142 @@
+"""One-time job: draft a year of story-reel scripts with Gemini, from real hadith text only.
+
+    python draft_year.py            # drafts every hadith in assets/year_sources.json not drafted yet
+
+Input  assets/year_sources.json : 333 sahih hadith (Bukhari, Muslim, Nawawi 40, Qudsi 40) with Arabic, English
+                                and (when available) Urdu text and the exact reference.
+Output assets/year_drafts.json  : one script per hadith + an automatic second check by Gemini.
+The drafts are NOT used for posting until they are reviewed (assets/year_stories.json is the reviewed file).
+Needs GEMINI_API_KEY. Safe to stop and run again: finished items are kept."""
+import json, os, re, sys, time, urllib.request, urllib.error
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(ROOT, 'assets', 'year_sources.json')
+OUT = os.path.join(ROOT, 'assets', 'year_drafts.json')
+API = 'https://generativelanguage.googleapis.com/v1beta'
+KEY = os.environ.get('GEMINI_API_KEY', '')
+SCENES = 'desert, mosque, night, storm, fire, rain, light, sea, dark, quran, prayer, makkah, garden, water, city, time, lamp, money, road'
+
+WRITE = """You write scripts for short Islamic story reels (Instagram/TikTok/YouTube Shorts) for a Pakistani audience.
+You get ONE authentic hadith. Turn it into a gripping 35-60 second narrated story in Urdu.
+
+STRICT RULES (religious accuracy comes first):
+1. Use ONLY what is in the hadith text given. Do not add names, places, numbers, events, reasons, rewards or
+   punishments that are not in the text. Do not mix in other hadith or verses. Do not exaggerate.
+2. You may add: one hook line at the start (a question or a short striking line drawn from the hadith itself),
+   short storyteller links ("Phir kya hua?"), and at the end one practical line and a call to comment/share.
+   These added lines must not make any religious claim that is not in the hadith.
+3. When the Prophet is named write "Nabi ﷺ" (Roman) and "نبی صلی اللہ علیہ وسلم" (Urdu). Never show or describe his
+   face or body. For companions write their names as in the text.
+4. If the hadith is mainly a rule (fiqh) without a lesson for daily life, still keep it exact and simple.
+5. Urdu: natural, respectful Pakistani Urdu script (not Hindi words). Roman Urdu: the same sentence in the common
+   Pakistani Roman spelling (e.g. "Nabi ﷺ ne farmaya", "Allah", "jannat", "namaz").
+6. 6 to 10 beats. Beat 1 is the hook. The last beat asks viewers to comment or share. Each beat is 1-2 short sentences.
+7. scene for each beat: one of [{scenes}]. Never use people-focused scenes for women.
+8. cover: two short ALL CAPS Roman Urdu lines (max 22 characters each) that make people stop scrolling.
+9. post: one or two Roman Urdu sentences for the post caption that tease the story WITHOUT repeating the video text.
+10. theme: fire (warning), night (mercy, dua, hope), green (good deeds, rewards), dawn (prayer, worship, manners).
+
+Return JSON only:
+{{"cover":["...","..."],"theme":"...","post":"...","q":"one Roman Urdu question for the comments","cta":"SHORT ALL CAPS CALL TO ACTION",
+ "tags":"#4 #relevant #hashtags #here","beats":[{{"scene":"...","roman":"...","urdu":"...","from":"the exact words of the hadith text this beat is based on, or HOOK/LINK/ENDING"}}]}}
+
+HADITH ({ref}):
+Arabic: {ar}
+English: {en}
+{en2}{ur}"""
+
+CHECK = """You are a careful hadith reviewer. Compare the script with the hadith text.
+For EVERY beat say if its religious content is fully supported by the hadith text (paraphrase is fine).
+Hooks, links and endings are fine if they add no new religious claim.
+Flag: anything added (names, numbers, rewards, punishments, places, reasons), anything changed in meaning,
+anything exaggerated, wrong attribution (e.g. saying the Prophet said something a companion said), mistranslation.
+Return JSON only: {{"ok": true/false, "problems": [{{"beat": n, "issue": "..."}}]}}
+
+HADITH ({ref}):
+Arabic: {ar}
+English: {en}
+
+SCRIPT:
+{script}"""
+
+def call(model, prompt, tries=4):
+    body = json.dumps({'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
+                       'generationConfig': {'temperature': 0.4, 'responseMimeType': 'application/json'}}).encode()
+    for k in range(tries):
+        req = urllib.request.Request(f'{API}/models/{model}:generateContent', data=body, method='POST',
+                                     headers={'x-goog-api-key': KEY, 'Content-Type': 'application/json'})
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                d = json.loads(r.read().decode())
+            txt = ''.join(p.get('text', '') for c in d.get('candidates', []) for p in c.get('content', {}).get('parts', []))
+            txt = re.sub(r'^```(json)?|```$', '', txt.strip()).strip()
+            return json.loads(txt)
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode()[:200]; print('HTTP', e.code, msg, flush=True)
+            if e.code in (400, 401, 403, 404): raise
+            if e.code == 429 and 'day' in msg.lower(): raise RuntimeError('DAILY_QUOTA ' + msg)
+            time.sleep(30 * (k + 1))
+        except Exception as e:
+            print('error', e, flush=True); time.sleep(10 * (k + 1))
+    raise RuntimeError('gemini failed')
+
+def pick_model():
+    req = urllib.request.Request(f'{API}/models?pageSize=200', headers={'x-goog-api-key': KEY})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        ms = json.loads(r.read().decode()).get('models', [])
+    ok = [m['name'].split('/')[-1] for m in ms if 'generateContent' in m.get('supportedGenerationMethods', [])]
+    bad = ('tts', 'image', 'live', 'embed', 'audio', 'lite', 'vision', 'learnlm', 'gemma', 'robotics', 'computer')
+    good = [m for m in ok if 'gemini' in m and not any(b in m for b in bad)]
+    def ver(m):
+        v = re.findall(r'gemini-(\d+(?:\.\d+)?)', m); return float(v[0]) if v else 0
+    pref = os.environ.get('DRAFT_MODEL')
+    if pref: return pref
+    flash = sorted([m for m in good if 'flash' in m and 'preview' not in m and 'exp' not in m], key=ver, reverse=True)
+    flash = flash or sorted([m for m in good if 'flash' in m], key=ver, reverse=True)
+    pro = sorted([m for m in good if 'pro' in m], key=ver, reverse=True)
+    print('models:', ', '.join(ok), flush=True)
+    return (pro if os.environ.get('DRAFT_PRO') == '1' else []) or flash or pro or good
+
+def pick_checker(ok_models, writer):
+    """The free tier counts requests per model, so the second check uses a different (lite) model when there is one."""
+    def ver(m):
+        v = re.findall(r'gemini-(\d+(?:\.\d+)?)', m); return float(v[0]) if v else 0
+    lite = sorted([m for m in ok_models if 'flash-lite' in m and 'preview' not in m], key=ver, reverse=True)
+    return os.environ.get('CHECK_MODEL') or (lite[0] if lite else writer)
+
+def main():
+    if not KEY: sys.exit('GEMINI_API_KEY not set')
+    src = json.load(open(SRC, encoding='utf8'))
+    out = json.load(open(OUT, encoding='utf8')) if os.path.exists(OUT) else {}
+    model = pick_model(); model = model if isinstance(model, str) else model[0]
+    req = urllib.request.Request(f'{API}/models?pageSize=200', headers={'x-goog-api-key': KEY})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        names = [m['name'].split('/')[-1] for m in json.loads(r.read().decode()).get('models', []) if 'generateContent' in m.get('supportedGenerationMethods', [])]
+    checker = pick_checker(names, model)
+    print('writing with', model, '- checking with', checker, flush=True)
+    limit = int(os.environ.get('DRAFT_LIMIT', '0') or 0); done = 0; t_end = time.time() + float(os.environ.get('DRAFT_MINUTES', '150')) * 60
+    for s in src:
+        if s['id'] in out and out[s['id']].get('script'): continue
+        if limit and done >= limit or time.time() > t_end: break
+        p = WRITE.format(scenes=SCENES, ref=s['ref'], ar=s['ar'], en=s['en'],
+                         en2=(f"English (Riyad as-Salihin wording): {s['en2']}\n" if s.get('en2') else ''),
+                         ur=(f"Urdu translation: {s['ur']}\n" if s.get('ur') else ''))
+        try:
+            sc = call(model, p)
+            time.sleep(4)
+            ck = call(checker, CHECK.format(ref=s['ref'], ar=s['ar'], en=s['en'], script=json.dumps(sc, ensure_ascii=False, indent=1)))
+        except Exception as e:
+            print(s['id'], 'failed:', e, flush=True)
+            if 'HTTP Error 4' in str(e) or 'DAILY_QUOTA' in str(e):
+                print('stopping for today; run the workflow again tomorrow to continue', flush=True); break
+            continue
+        out[s['id']] = {'model': model, 'checker': checker, 'script': sc, 'check': ck}
+        done += 1
+        print(f"{s['id']}: {len(sc.get('beats', []))} beats, check ok={ck.get('ok')} ({len(out)}/{len(src)})", flush=True)
+        if done % 10 == 0: json.dump(out, open(OUT, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+        time.sleep(4)
+    json.dump(out, open(OUT, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    print('drafted', len(out), 'of', len(src), flush=True)
+
+if __name__ == '__main__':
+    main()
