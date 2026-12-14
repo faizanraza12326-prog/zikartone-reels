@@ -39,12 +39,24 @@ jobs:
           pip install -q -r requirements.txt
           pip install -q edge-tts
           sudo apt-get install -y -qq fonts-noto-color-emoji
+          pip install -q faster-whisper fonttools brotli
           bash setup_assets.sh
+      # stock clips and the speech recognition model are kept between runs (faster, fewer downloads)
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .clips
+            ~/.cache/huggingface
+          key: story-media-${{ hashFiles('assets/clips.txt') }}
+          restore-keys: story-media-
       - name: Make the story reel
         id: make
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python make_story.py ${{ github.event.inputs.date && format('--date {0}', github.event.inputs.date) || '' }}
+        run: |
+          ARGS="${{ github.event.inputs.date && format('--date {0}', github.event.inputs.date) || '' }}"
+          # v2: narrated story over stock footage. If it fails for any reason, the v1 reel is made instead.
+          python make_story2.py $ARGS || { echo "::warning::v2 story reel failed, making the v1 reel"; python make_story.py $ARGS; }
       - name: Keep a copy (downloadable for 30 days)
         if: steps.make.outputs.base
         uses: actions/upload-artifact@v4
