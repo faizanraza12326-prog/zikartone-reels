@@ -264,7 +264,7 @@ def segment(src, d, out, i, rnd, secs):
     pny = ['(ih-oh)/2', '(ih-oh)/2', '(ih-oh)*t/{d}', '(ih-oh)*(1-t/{d})'][i % 4].format(d=max(d, .1))
     vf = (f"scale={int(W * 1.1)}:{int(H * 1.1)}:force_original_aspect_ratio=increase,crop={int(W * 1.1)}:{int(H * 1.1)},"
           f"fps={FPS},crop={W}:{H}:x='{pan}':y='{pny}',"
-          f"eq=brightness=-0.07:contrast=1.08:saturation=0.82,vignette=PI/4.2,"
+          f"eq=brightness=-0.035:contrast=1.07:saturation=0.88,vignette=PI/4.6,"
           f"fade=t=in:st=0:d={.45 if i == 0 else .16},format=yuv420p")
     if src:
         cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-stream_loop', '-1', '-ss', f'{off:.2f}', '-i', src, '-t', f'{d:.3f}', '-an', '-vf', vf]
