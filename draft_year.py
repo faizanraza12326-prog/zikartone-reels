@@ -59,10 +59,11 @@ English: {en}
 SCRIPT:
 {script}"""
 
+NOJSON = set()
 def call(model, prompt, tries=4):
-    body = json.dumps({'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
-                       'generationConfig': {'temperature': 0.4, 'responseMimeType': 'application/json'}}).encode()
     for k in range(tries):
+        gc = {'temperature': 0.4} if model in NOJSON else {'temperature': 0.4, 'responseMimeType': 'application/json'}
+        body = json.dumps({'contents': [{'role': 'user', 'parts': [{'text': prompt}]}], 'generationConfig': gc}).encode()
         req = urllib.request.Request(f'{API}/models/{model}:generateContent', data=body, method='POST',
                                      headers={'x-goog-api-key': KEY, 'Content-Type': 'application/json'})
         try:
@@ -70,9 +71,12 @@ def call(model, prompt, tries=4):
                 d = json.loads(r.read().decode())
             txt = ''.join(p.get('text', '') for c in d.get('candidates', []) for p in c.get('content', {}).get('parts', []))
             txt = re.sub(r'^```(json)?|```$', '', txt.strip()).strip()
+            if not txt.startswith('{'): txt = txt[txt.find('{'):txt.rfind('}') + 1]
             return json.loads(txt)
         except urllib.error.HTTPError as e:
             msg = e.read().decode()[:200]; print('HTTP', e.code, msg, flush=True)
+            if e.code == 400 and 'JSON mode' in msg and model not in NOJSON:
+                NOJSON.add(model); continue
             if e.code in (400, 401, 403, 404): raise
             if e.code == 429 and 'day' in msg.lower(): raise RuntimeError('DAILY_QUOTA ' + msg)
             time.sleep(30 * (k + 1))
@@ -91,7 +95,7 @@ def pick_model():
         v = re.findall(r'gemini-(\d+(?:\.\d+)?)', m); return float(v[0]) if v else 0
     pref = os.environ.get('DRAFT_MODEL')
     if pref: return pref
-    flash = sorted([m for m in good if 'flash' in m and 'preview' not in m and 'exp' not in m], key=ver, reverse=True)
+    flash = sorted([m for m in good if re.fullmatch(r'gemini-\d+(\.\d+)?-flash', m)], key=ver, reverse=True)
     flash = flash or sorted([m for m in good if 'flash' in m], key=ver, reverse=True)
     pro = sorted([m for m in good if 'pro' in m], key=ver, reverse=True)
     print('models:', ', '.join(ok), flush=True)
@@ -101,7 +105,7 @@ def pick_checker(ok_models, writer):
     """The free tier counts requests per model, so the second check uses a different (lite) model when there is one."""
     def ver(m):
         v = re.findall(r'gemini-(\d+(?:\.\d+)?)', m); return float(v[0]) if v else 0
-    lite = sorted([m for m in ok_models if 'flash-lite' in m and 'preview' not in m], key=ver, reverse=True)
+    lite = sorted([m for m in ok_models if re.fullmatch(r'gemini-\d+(\.\d+)?-flash-lite', m)], key=ver, reverse=True)
     return os.environ.get('CHECK_MODEL') or (lite[0] if lite else writer)
 
 def main():
