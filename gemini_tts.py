@@ -86,3 +86,29 @@ def lines(items):
         except Exception as e:
             last = e; print('model', model, 'failed:', e, flush=True)
     raise RuntimeError(f'Gemini voice failed: {last}')
+
+
+def whole(items):
+    """items: [(urdu_text, style)] -> (float32 mono array, sample_rate) for the whole narration in ONE request.
+
+    Used by the v2 story reels (make_story2.py). Nothing is cut here: the reel finds where every word is
+    spoken with speech recognition afterwards, so pauses inside lines no longer matter."""
+    key = os.environ.get('GEMINI_API_KEY')
+    if not key: raise RuntimeError('GEMINI_API_KEY not set')
+    last = None
+    for model in MODELS:
+        try:
+            resp = _post(_body(model, items), key)
+            blocks = [c for st in resp.get('steps', []) if st.get('type') == 'model_output'
+                      for c in st.get('content', []) if c.get('type') == 'audio' and c.get('data')]
+            parts = []
+            for b in blocks or [None]:
+                one = {'steps': [{'type': 'model_output', 'content': [b]}]} if b else resp
+                parts.append(_audio(one))
+            sr = parts[0][1]
+            x = np.concatenate([p for p, _ in parts])
+            print(f'Gemini voice ({model}, {VOICE}): 1 request, {len(blocks)} audio part(s), {len(x) / sr:.1f}s', flush=True)
+            return _trim(x, sr), sr
+        except Exception as e:
+            last = e; print('model', model, 'failed:', e, flush=True)
+    raise RuntimeError(f'Gemini voice failed: {last}')
