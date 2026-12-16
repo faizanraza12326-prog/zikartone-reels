@@ -314,7 +314,7 @@ def build_ass(s, cover, words, beat_starts, total, path):
 ScriptType: v4.00+
 PlayResX: {W}
 PlayResY: {H}
-WrapStyle: 2
+WrapStyle: 0
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
