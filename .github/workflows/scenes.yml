@@ -1,0 +1,41 @@
+name: Make illustrated scenes (one time)
+
+# Run by hand. Gemini draws animated-style background scenes into assets/scenes/pending/ (committed back).
+# Nothing is used in a reel until the scenes are checked and listed in assets/scenes.txt.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'How many images this run (0 = as many as possible)'
+        required: false
+        default: '6'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scenes
+  cancel-in-progress: false
+
+jobs:
+  scenes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Draw scenes with Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SCENES_LIMIT: ${{ github.event.inputs.limit }}
+        run: |
+          pip install -q pillow
+          python gen_scenes.py
+      - name: Save the scenes in the repo
+        if: always()
+        run: |
+          git config user.name "zikartone-bot"
+          git config user.email "zikartone-bot@users.noreply.github.com"
+          git add assets/scenes && git commit -qm "Illustrated scenes" && (git push -q || (git pull -q --rebase && git push -q)) || echo "nothing to save"
