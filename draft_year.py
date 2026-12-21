@@ -83,7 +83,8 @@ def call(model, prompt, tries=4):
             full = e.read().decode(); msg = full[:200]; print('HTTP', e.code, model, msg.replace(chr(10), ' ')[:160], flush=True)
             if e.code == 400 and 'JSON mode' in msg and model not in NOJSON:
                 NOJSON.add(model); continue
-            if e.code in (400, 401, 403, 404): raise
+            if e.code == 404: raise RuntimeError('DAILY_QUOTA ' + model)   # model retired: drop it like a spent one
+            if e.code in (400, 401, 403): raise
             if e.code == 429 and ('perday' in full.lower().replace('_', '') or 'per day' in full.lower() or 'limit: 0' in full.lower()):
                 raise RuntimeError('DAILY_QUOTA ' + model)
             if e.code == 429 and k == tries - 1: raise RuntimeError('DAILY_QUOTA ' + model)  # still blocked after 3 waits: spent for today
