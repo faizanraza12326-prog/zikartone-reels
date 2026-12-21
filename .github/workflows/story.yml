@@ -57,6 +57,7 @@ jobs:
           pip install -q edge-tts
           sudo apt-get install -y -qq fonts-noto-color-emoji
           pip install -q faster-whisper fonttools brotli
+          sudo apt-get install -y -qq libcairo2 && pip install -q cairocffi opencv-python-headless
           bash setup_assets.sh
       # stock clips and the speech recognition model are kept between runs (faster, fewer downloads)
       - uses: actions/cache@v4
