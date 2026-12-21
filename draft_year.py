@@ -87,7 +87,8 @@ def call(model, prompt, tries=4):
             if e.code == 429 and ('perday' in full.lower().replace('_', '') or 'per day' in full.lower() or 'limit: 0' in full.lower()):
                 raise RuntimeError('DAILY_QUOTA ' + model)
             if e.code == 429 and k == tries - 1: raise RuntimeError('DAILY_QUOTA ' + model)  # still blocked after 3 waits: spent for today
-            time.sleep(30 * (k + 1))
+            time.sleep((10 if e.code >= 500 else 30) * (k + 1))
+            if e.code >= 500 and k >= 1: break   # overloaded: let the caller switch model
         except Exception as e:
             print('error', e, flush=True); time.sleep(10 * (k + 1))
     raise RuntimeError('gemini failed')
@@ -149,7 +150,7 @@ def main():
         p = WRITE.format(scenes=SCENES, ref=s['ref'], ar=s['ar'], en=s['en'],
                          en2=(f"English (Riyad as-Salihin wording): {s['en2']}\n" if s.get('en2') else ''),
                          ur=(f"Urdu translation: {s['ur']}\n" if s.get('ur') else ''))
-        sc = ck = None
+        sc = ck = None; busy = 0
         while writers and checkers and (sc is None or ck is None):
             model, checker = writers[0], (checkers[0] if checkers[0] != writers[0] or len(checkers) == 1 else checkers[1])
             try:
@@ -161,6 +162,11 @@ def main():
                     spent = m.split()[-1]; print(spent, 'is spent for today, switching model', flush=True)
                     writers = [x for x in writers if x != spent]; checkers = [x for x in checkers if x != spent]
                     continue
+                busy += 1
+                if busy < 4:   # model overloaded (503) or broken answer: try the next model in the list
+                    if sc is None: writers = writers[1:] + writers[:1]
+                    else: checkers = checkers[1:] + checkers[:1]
+                    print('trying another model:', writers[0] if sc is None else checkers[0], flush=True); continue
                 print(s['id'], 'failed:', e, flush=True); break
         if not writers or not checkers:
             print('all models spent for today; the next scheduled run continues', flush=True); break
