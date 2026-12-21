@@ -80,11 +80,13 @@ def call(model, prompt, tries=4):
             if not txt.startswith('{'): txt = txt[txt.find('{'):txt.rfind('}') + 1]
             return json.loads(txt)
         except urllib.error.HTTPError as e:
-            msg = e.read().decode()[:200]; print('HTTP', e.code, msg, flush=True)
+            full = e.read().decode(); msg = full[:200]; print('HTTP', e.code, model, msg.replace(chr(10), ' ')[:160], flush=True)
             if e.code == 400 and 'JSON mode' in msg and model not in NOJSON:
                 NOJSON.add(model); continue
             if e.code in (400, 401, 403, 404): raise
-            if e.code == 429 and 'day' in msg.lower(): raise RuntimeError('DAILY_QUOTA ' + msg)
+            if e.code == 429 and ('perday' in full.lower().replace('_', '') or 'per day' in full.lower() or 'limit: 0' in full.lower()):
+                raise RuntimeError('DAILY_QUOTA ' + model)
+            if e.code == 429 and k == tries - 1: raise RuntimeError('DAILY_QUOTA ' + model)  # still blocked after 3 waits: spent for today
             time.sleep(30 * (k + 1))
         except Exception as e:
             print('error', e, flush=True); time.sleep(10 * (k + 1))
@@ -114,16 +116,32 @@ def pick_checker(ok_models, writer):
     lite = sorted([m for m in ok_models if re.fullmatch(r'gemini-\d+(\.\d+)?-flash-lite', m)], key=ver, reverse=True)
     return os.environ.get('CHECK_MODEL') or (lite[0] if lite else writer)
 
+def ver(m):
+    v = re.findall(r'gemini-(\d+(?:\.\d+)?)', m); return float(v[0]) if v else 0
+
+def model_lists(names):
+    """Free quota is counted per model per day, so when one model is spent the next one takes over."""
+    bad = ('tts', 'image', 'live', 'embed', 'audio', 'vision', 'learnlm', 'gemma', 'robotics', 'computer', 'native')
+    good = [m for m in names if m.startswith('gemini') and not any(b in m for b in bad)]
+    flash = sorted([m for m in good if re.fullmatch(r'gemini-\d+(\.\d+)?-flash', m)], key=ver, reverse=True)
+    pro = sorted([m for m in good if re.fullmatch(r'gemini-\d+(\.\d+)?-pro', m)], key=ver, reverse=True)
+    lite = sorted([m for m in good if re.fullmatch(r'gemini-\d+(\.\d+)?-flash-lite', m)], key=ver, reverse=True)
+    extra = [m for m in ('gemini-flash-latest', 'gemini-pro-latest') if m in good]
+    writers = [m for m in (os.environ.get('DRAFT_MODEL', '').split(',') + flash + pro + extra) if m and ver(m) >= 2.5 or m in extra]
+    checkers = [m for m in (os.environ.get('CHECK_MODEL', '').split(',') + lite + ['gemini-flash-lite-latest'] + flash) if m and (m in good or m in os.environ.get('CHECK_MODEL', ''))]
+    dedup = lambda xs: [x for i, x in enumerate(xs) if x and x not in xs[:i]]
+    return dedup(writers), dedup(checkers)
+
 def main():
     if not KEY: sys.exit('GEMINI_API_KEY not set')
     src = json.load(open(SRC, encoding='utf8'))
     out = json.load(open(OUT, encoding='utf8')) if os.path.exists(OUT) else {}
-    model = pick_model(); model = model if isinstance(model, str) else model[0]
     req = urllib.request.Request(f'{API}/models?pageSize=200', headers={'x-goog-api-key': KEY})
     with urllib.request.urlopen(req, timeout=60) as r:
         names = [m['name'].split('/')[-1] for m in json.loads(r.read().decode()).get('models', []) if 'generateContent' in m.get('supportedGenerationMethods', [])]
-    checker = pick_checker(names, model)
-    print('writing with', model, '- checking with', checker, flush=True)
+    writers, checkers = model_lists(names)
+    print('writers:', writers, '- checkers:', checkers, flush=True)
+    if not writers or not checkers: sys.exit('no usable Gemini model')
     limit = int(os.environ.get('DRAFT_LIMIT', '0') or 0); done = 0; t_end = time.time() + float(os.environ.get('DRAFT_MINUTES', '150')) * 60
     for s in src:
         if s['id'] in out and out[s['id']].get('script'): continue
@@ -131,15 +149,22 @@ def main():
         p = WRITE.format(scenes=SCENES, ref=s['ref'], ar=s['ar'], en=s['en'],
                          en2=(f"English (Riyad as-Salihin wording): {s['en2']}\n" if s.get('en2') else ''),
                          ur=(f"Urdu translation: {s['ur']}\n" if s.get('ur') else ''))
-        try:
-            sc = call(model, p)
-            time.sleep(4)
-            ck = call(checker, CHECK.format(ref=s['ref'], ar=s['ar'], en=s['en'], script=json.dumps(sc, ensure_ascii=False, indent=1)))
-        except Exception as e:
-            print(s['id'], 'failed:', e, flush=True)
-            if 'HTTP Error 4' in str(e) or 'DAILY_QUOTA' in str(e):
-                print('stopping for today; run the workflow again tomorrow to continue', flush=True); break
-            continue
+        sc = ck = None
+        while writers and checkers and (sc is None or ck is None):
+            model, checker = writers[0], (checkers[0] if checkers[0] != writers[0] or len(checkers) == 1 else checkers[1])
+            try:
+                if sc is None: sc = call(model, p); time.sleep(4)
+                ck = call(checker, CHECK.format(ref=s['ref'], ar=s['ar'], en=s['en'], script=json.dumps(sc, ensure_ascii=False, indent=1)))
+            except Exception as e:
+                m = str(e)
+                if 'DAILY_QUOTA' in m:
+                    spent = m.split()[-1]; print(spent, 'is spent for today, switching model', flush=True)
+                    writers = [x for x in writers if x != spent]; checkers = [x for x in checkers if x != spent]
+                    continue
+                print(s['id'], 'failed:', e, flush=True); break
+        if not writers or not checkers:
+            print('all models spent for today; the next scheduled run continues', flush=True); break
+        if sc is None or ck is None: continue
         out[s['id']] = {'model': model, 'checker': checker, 'script': sc, 'check': ck}
         done += 1
         print(f"{s['id']}: {len(sc.get('beats', []))} beats, check ok={ck.get('ok')} ({len(out)}/{len(src)})", flush=True)
