@@ -11,11 +11,13 @@ How it works
   3. Timing: speech recognition (faster-whisper) finds when every word is spoken. The script is lined up
      with what was heard, so the captions and the scene cuts follow the real voice. Fallback: the quiet
      parts of the audio (pauses) are skipped and the words are spread over the spoken parts.
-  4. Video: every line gets its own stock clip (assets/clips.txt, Pexels, checked by hand: no women, no
+  4. Video (v3, 21 Dec 2026, STORY_STYLE=anim, the default): every line gets its own code-drawn animated scene
+     (scenes2d.py: parallax layers, stars, lanterns, flames, rain, waves; no people, no text).
+     STORY_STYLE=stock uses the old stock clips: every line gets its own stock clip (assets/clips.txt, Pexels, checked by hand: no women, no
      music, no text or watermark), slow pan, darker cinematic grade, a dip to black at each cut.
   5. On top (ASS subtitles, libass): the hook in big letters, karaoke captions in Roman Urdu (the word
      being spoken lights up), the source, and an end card.
-  6. Sound: the voice, a low ambience, soft whooshes at the cuts, an impact at the start.
+  6. Sound: only the voice (owner, 21 Dec 2026: no background noise). STORY_SFX=1 brings back the old ambience.
 Writes out/<date>-story.mp4, .txt (post caption) and .json (title etc.), like make_story.py."""
 import argparse, datetime, difflib, hashlib, json, os, random, re, shutil, subprocess, sys, time, urllib.request, wave
 import numpy as np
@@ -23,6 +25,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 import sfx, stories, stories2
+STYLE = os.environ.get('STORY_STYLE', 'anim')
 from make_reel import SITE, pk_today
 
 W, H, FPS = 1080, 1920, 30
@@ -392,6 +395,11 @@ def mix(x, cut_times, total, theme, path):
         a = max(0, int(at * SR)); m = min(len(y), len(buf) - a)
         if m > 0: buf[a:a + m] += y[:m] * g
     add(v, LEAD, x / (np.abs(x).max() + 1e-9), 1.0)
+    if os.environ.get('STORY_SFX') != '1':      # voice only
+        buf = v / (np.abs(v).max() + 1e-9) * .9
+        raw = path + '.raw.wav'; save_wav(raw, buf, SR)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-af', 'loudnorm=I=-14:TP=-1.0:LRA=11', '-ar', '48000', path], check=True)
+        return
     add(fx, 0, sfx.ambience(total, theme), .24)
     add(fx, 0, sfx.boom(3.0, 70, 28), .75)
     for t in cut_times[1:]: add(fx, t - .25, sfx.whoosh(.5), .2)
@@ -419,6 +427,19 @@ def render(s, out_mp4, day=''):
     clips, rnd = pick_clips(s, beats, day)
     clips = clips[:len(cuts)]
     segs, by, got = [], load_clips(), 0
+    if STYLE == 'anim':
+        import scenes2d
+        srnd = random.Random(int(hashlib.md5(('scene' + s['id'] + day).encode()).hexdigest()[:8], 16))
+        for i, d in enumerate(durs):
+            p = os.path.join(work, f's{i:02d}.mp4')
+            try:
+                scenes2d.render_scene(beats[i][0], d, p, i, srnd, first=(i == 0)); segs.append(p); got += 1; continue
+            except Exception as e:
+                print('animated scene failed, using a stock clip:', beats[i][0], e, flush=True)
+            cid, secs, f = clips[i]; src = get_clip(f); got += bool(src)
+            segment(src, d, p, i, rnd, secs); segs.append(p)
+        clips = []
+        print(f'{got} animated scenes, {len(segs)} scenes', flush=True)
     for i, ((cid, secs, f), d) in enumerate(zip(clips, durs)):
         p = os.path.join(work, f's{i:02d}.mp4')
         src = get_clip(f)
@@ -429,7 +450,7 @@ def render(s, out_mp4, day=''):
         got += bool(src)
         segment(src, d, p, i, rnd, secs); segs.append(p)
     if got < len(segs) * .7: raise RuntimeError(f'only {got} of {len(segs)} stock clips could be downloaded')
-    print(f'{got} stock clips, {len(segs)} scenes', flush=True)
+    if clips: print(f'{got} stock clips, {len(segs)} scenes', flush=True)
     lst = os.path.join(work, 'list.txt'); open(lst, 'w').write(''.join(f"file '{p}'\n" for p in segs))
     bg = os.path.join(work, 'bg.mp4')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', bg], check=True)
