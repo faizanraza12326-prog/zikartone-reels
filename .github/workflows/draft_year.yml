@@ -4,6 +4,9 @@ name: Draft a year of story scripts (one time)
 # assets/year_drafts.json (committed back to the repo). Nothing is posted. The drafts are reviewed before use.
 # If it stops (time limit or Gemini limit), just run it again: finished scripts are kept.
 on:
+  # Every day just after Gemini's free quota resets (midnight Pacific = 08:00 UTC), until all 333 are drafted.
+  schedule:
+    - cron: '17 9 * * *'
   workflow_dispatch:
     inputs:
       limit:
@@ -27,7 +30,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: All drafted already?
+        id: left
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          src = json.load(open('assets/year_sources.json', encoding='utf8'))
+          out = json.load(open('assets/year_drafts.json', encoding='utf8')) if os.path.exists('assets/year_drafts.json') else {}
+          left = sum(1 for s in src if not (out.get(s['id']) or {}).get('script'))
+          print(f'left={left}')
+          PY
       - name: Draft scripts with Gemini
+        if: steps.left.outputs.left != '0'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DRAFT_LIMIT: ${{ github.event.inputs.limit }}

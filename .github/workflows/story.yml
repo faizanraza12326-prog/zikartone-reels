@@ -30,10 +30,27 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      # Exact-time trigger (cron-job.org) + late GitHub cron backup: whichever runs second sees posted.log and stops.
+      # A late scheduled run that starts after midnight belongs to yesterday's slot, never to tomorrow's reel.
+      - name: Already posted?
+        id: guard
+        run: |
+          D="${{ github.event.inputs.date }}"
+          if [ -z "$D" ]; then
+            D=$(TZ=Asia/Karachi date +%F); NOW=$(TZ=Asia/Karachi date +%H%M)
+            if [ "${{ github.event_name }}" = "schedule" ] && [ $((10#$NOW)) -lt 1237 ]; then D=$(TZ=Asia/Karachi date -d yesterday +%F); fi
+          fi
+          echo "date=$D" >> "$GITHUB_OUTPUT"
+          K="$D""-story"
+          if [ "${{ github.event.inputs.preview }}" != "yes" ] && grep -qx "youtube $K" posted.log && grep -qx "facebook $K" posted.log && grep -qx "instagram $K" posted.log; then
+            echo "Reel $K already posted on YouTube, Facebook and Instagram. Nothing to do."; echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != '1'
         with:
           python-version: '3.11'
       - name: Install
+        if: steps.guard.outputs.skip != '1'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q -r requirements.txt
@@ -43,6 +60,7 @@ jobs:
           bash setup_assets.sh
       # stock clips and the speech recognition model are kept between runs (faster, fewer downloads)
       - uses: actions/cache@v4
+        if: steps.guard.outputs.skip != '1'
         with:
           path: |
             .clips
@@ -51,10 +69,11 @@ jobs:
           restore-keys: story-media-
       - name: Make the story reel
         id: make
+        if: steps.guard.outputs.skip != '1'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          ARGS="${{ github.event.inputs.date && format('--date {0}', github.event.inputs.date) || '' }}"
+          ARGS="--date ${{ steps.guard.outputs.date }}"
           # v2: narrated story over stock footage. If it fails for any reason, the v1 reel is made instead.
           python make_story2.py $ARGS || { echo "::warning::v2 story reel failed, making the v1 reel"; python make_story.py $ARGS; }
       - name: Keep a copy (downloadable for 30 days)
@@ -136,7 +155,7 @@ jobs:
       - name: Log the run
         if: always()
         run: |
-          echo "$(date -u +%F) story run ${{ github.run_number }} ${{ steps.make.outputs.base && 'made' || 'nothing scheduled' }}" >> posted.log
+          echo "$(date -u +%F) story run ${{ github.run_number }} ${{ steps.make.outputs.base && 'made' || (steps.guard.outputs.skip == '1' && 'skipped, already posted' || 'nothing scheduled') }}" >> posted.log
           git config user.name "zikartone-bot"
           git config user.email "zikartone-bot@users.noreply.github.com"
           git add posted.log && git commit -qm "Story reel log" && (git push -q || (git pull -q --rebase && git push -q)) || true

@@ -26,17 +26,35 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      # Exact-time trigger (cron-job.org) + late GitHub cron backup: whichever runs second sees posted.log and stops.
+      # A late scheduled run that starts after midnight belongs to yesterday's slot, never to tomorrow's reel.
+      - name: Already posted?
+        id: guard
+        run: |
+          D="${{ github.event.inputs.date }}"
+          if [ -z "$D" ]; then
+            D=$(TZ=Asia/Karachi date +%F); NOW=$(TZ=Asia/Karachi date +%H%M)
+            if [ "${{ github.event_name }}" = "schedule" ] && [ $((10#$NOW)) -lt 1843 ]; then D=$(TZ=Asia/Karachi date -d yesterday +%F); fi
+          fi
+          echo "date=$D" >> "$GITHUB_OUTPUT"
+          K="$D"
+          if grep -qx "youtube $K" posted.log && grep -qx "facebook $K" posted.log && grep -qx "instagram $K" posted.log; then
+            echo "Reel $K already posted on YouTube, Facebook and Instagram. Nothing to do."; echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != '1'
         with:
           python-version: '3.11'
       - name: Install
+        if: steps.guard.outputs.skip != '1'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q -r requirements.txt
           bash setup_assets.sh
       - name: Make the reel
         id: make
-        run: python make_reel.py ${{ github.event.inputs.date && format('--date {0}', github.event.inputs.date) || '' }}
+        if: steps.guard.outputs.skip != '1'
+        run: python make_reel.py --date ${{ steps.guard.outputs.date }}
       - name: Keep a copy (downloadable for 30 days)
         if: steps.make.outputs.base
         uses: actions/upload-artifact@v4
@@ -116,10 +134,10 @@ jobs:
       - name: Log the run
         if: always()
         run: |
-          echo "$(date -u +%F) run ${{ github.run_number }} ${{ steps.make.outputs.base && 'made' || 'nothing scheduled' }}" >> posted.log
+          echo "$(date -u +%F) run ${{ github.run_number }} ${{ steps.make.outputs.base && 'made' || (steps.guard.outputs.skip == '1' && 'skipped, already posted' || 'nothing scheduled') }}" >> posted.log
           git config user.name "zikartone-bot"
           git config user.email "zikartone-bot@users.noreply.github.com"
-          git add posted.log && git commit -qm "Daily reel log" && git push -q || true
+          git add posted.log && git commit -qm "Daily reel log" && (git push -q || (git pull -q --rebase && git push -q)) || true
       # If TikTok failed, mark the run as failed so GitHub sends an email (the other platforms still went out)
       - name: Email me if TikTok failed
         if: steps.tt.outcome == 'failure'
