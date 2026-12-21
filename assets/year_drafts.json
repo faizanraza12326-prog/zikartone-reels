@@ -3691,5 +3691,188 @@
    "ok": true,
    "problems": []
   }
+ },
+ "r1494": {
+  "model": "gemini-3.5-flash",
+  "checker": "gemini-3.5-flash-lite",
+  "script": {
+   "cover": [
+    "CHUPKE SE DUA",
+    "FARISHTAY KI DUA"
+   ],
+   "theme": "night",
+   "post": "Doosron ke liye un ki ghair maujoodgi mein dua karne ki kya fazeelat hai? Janiye is authentic Hadith mein.",
+   "q": "Aap aaj apne kis dost ya bhai ke liye chupke se dua karenge?",
+   "cta": "SHARE THIS REEL NOW",
+   "tags": "#Hadith #SahihMuslim #IslamicReels #Dua",
+   "beats": [
+    {
+     "scene": "night",
+     "roman": "Kya aap jante hain ke jab aap kisi ke liye ghaibana dua karte hain to kya hota hai?",
+     "urdu": "کیا آپ جانتے ہیں کہ جب آپ کسی کے لیے غائبانہ دعا کرتے ہیں تو کیا ہوتا ہے؟",
+     "from": "HOOK"
+    },
+    {
+     "scene": "mosque",
+     "roman": "Hazrat Abu Darda R.A bayan karte hain ke unhone Nabi ﷺ ko farmate hue suna.",
+     "urdu": "حضرت ابو الدرداء رضی اللہ عنہ بیان کرتے ہیں کہ انہوں نے نبی صلی اللہ علیہ وسلم کو فرماتے ہوئے سنا۔",
+     "from": "Abud-Darda' (May Allah be pleased with him) reported: I heard the Messenger of Allah (ﷺ) saying"
+    },
+    {
+     "scene": "prayer",
+     "roman": "Nabi ﷺ ne farmaya, jab bhi koi musalman banda apne bhai ke liye us ki ghair maujoodgi mein dua karta hai...",
+     "urdu": "نبی صلی اللہ علیہ وسلم نے فرمایا، جب بھی کوئی مسلمان بندہ اپنے بھائی کے لیے اس کی غیر موجودگی میں دعا کرتا ہے...",
+     "from": "Whenever a Muslim supplicates for his (Muslim) brother in his absence"
+    },
+    {
+     "scene": "light",
+     "roman": "...to farishta kehta hai:",
+     "urdu": "...تو فرشتہ کہتا ہے:",
+     "from": "the angels say"
+    },
+    {
+     "scene": "light",
+     "roman": "\"Aur tumhare liye bhi aisa hi ho.\"",
+     "urdu": "«اور تمہارے لیے بھی ایسا ہی ہو۔»",
+     "from": "'May the same be for you too'"
+    },
+    {
+     "scene": "night",
+     "roman": "Jab hum doosron ke liye chupke se dua karte hain, to farishta humare haq mein bhi wahi dua karta hai.",
+     "urdu": "جب ہم دوسروں کے لیے چپکے سے دعا کرتے ہیں، تو فرشتہ ہمارے حق میں بھی وہی دعا کرتا ہے۔",
+     "from": "LINK"
+    },
+    {
+     "scene": "time",
+     "roman": "Aaj hi apne kisi bhai ke liye dua karein aur yeh paigham zaroor share karein.",
+     "urdu": "آج ہی اپنے کسی بھائی کے لیے دعا کریں اور یہ پیغام ضرور شیئر کریں۔",
+     "from": "ENDING"
+    }
+   ]
+  },
+  "check": {
+   "ok": true,
+   "problems": []
+  }
+ },
+ "b6555": {
+  "model": "gemini-3.5-flash",
+  "checker": "gemini-3.5-flash-lite",
+  "script": {
+   "cover": [
+    "JANNAT KE SITARE",
+    "UNCHE BALA-KHANEY"
+   ],
+   "theme": "green",
+   "post": "Nabi ﷺ ne jannat ke unche darjat ki misaal aasmaan ke sitaron se di. Janiye yeh khoobsurat hadees.",
+   "q": "Kya aapne aasmaan ke sitaron ko dekh kar jannat ke darjat ke baare mein socha hai?",
+   "cta": "SHARE AUR COMMENT KAREIN",
+   "tags": "#Hadith #Jannah #IslamicUrdu #Bukhari",
+   "beats": [
+    {
+     "scene": "night",
+     "roman": "Kya aapne kabhi socha hai ke jannat mein unche darjat kaise dikhenge?",
+     "urdu": "کیا آپ نے کبھی سوچا ہے کہ جنت میں اونچے درجات کیسے دیکھیں گے؟",
+     "from": "HOOK"
+    },
+    {
+     "scene": "light",
+     "roman": "Hazrat Sahl bin Sa'd R.A. se riwayat hai ke Nabi ﷺ ne jannat ke baare mein ek imaan afrooz baat batayi.",
+     "urdu": "حضرت سہل بن سعد رضی اللہ عنہ سے روایت ہے کہ نبی صلی اللہ علیہ وسلم نے جنت کے بارے میں ایک ایمان افروز بات بتائی۔",
+     "from": "Sahl bin Sa'd (May Allah be pleased with him) said: The Messenger of Allah (ﷺ) said"
+    },
+    {
+     "scene": "garden",
+     "roman": "Nabi ﷺ ne farmaya ke jannat wale apne se ooper ke bala-khanon ko dekhenge.",
+     "urdu": "نبی صلی اللہ علیہ وسلم نے فرمایا کہ جنت والے اپنے سے اوپر کے بالاخانوں کو دیکھیں گے۔",
+     "from": "The dwellers of Jannah will see the upper abodes of Jannah"
+    },
+    {
+     "scene": "night",
+     "roman": "Woh unhein bilkul waise hi dekhenge jaise tum aasmaan mein sitaron ko dekhte ho.",
+     "urdu": "وہ انہیں بالکل ویسے ہی دیکھیں گے جیسے تم آسمان میں ستاروں کو دیکھتے ہو۔",
+     "from": "as you see the stars in the sky"
+    },
+    {
+     "scene": "light",
+     "roman": "Jaise aasmaan ka sitara door se roshan nazar aata hai, waise hi woh bala-khane nazar aayenge.",
+     "urdu": "جیسے آسمان کا ستارہ دور سے روشن نظر آتا ہے، ویسے ہی وہ بالاخانے نظر آئیں گے۔",
+     "from": "as you see the stars in the sky"
+    },
+    {
+     "scene": "quran",
+     "roman": "Iss pyari hadees ko doosron tak pohanchane ke liye video ko share karein aur comment mein SubhanAllah likhein.",
+     "urdu": "اس پیاری حدیث کو دوسروں تک پہنچانے کے لیے ویڈیو کو شیئر کریں اور کمنٹ میں سبحان اللہ لکھیں۔",
+     "from": "ENDING"
+    }
+   ]
+  },
+  "check": {
+   "ok": true,
+   "problems": []
+  }
+ },
+ "r304": {
+  "model": "gemini-3.6-flash",
+  "checker": "gemini-3.5-flash-lite",
+  "script": {
+   "cover": [
+    "SHORBE MEIN PANI",
+    "AUR PADOSI KA HAQ"
+   ],
+   "theme": "dawn",
+   "post": "Padosiyon ke sath khayal rakhne ki ek simple aur pyari sunnat jo Nabi ﷺ ne Hazrat Abu Dharr (RA) ko sikhaee.",
+   "q": "Kya aap apne padosi ke sath khana share karte hain?",
+   "cta": "SHARE THIS SUNNAH NOW",
+   "tags": "#Hadith #Sunnah #Padosi #Islam",
+   "beats": [
+    {
+     "scene": "water",
+     "roman": "Kya aap ko pata hai ke khane mein thoda sa pani barhana kitni badi sunnat hai?",
+     "urdu": "کیا آپ کو معلوم ہے کہ کھانے میں تھوڑا سا پانی بڑھانا کتنی بڑی سنت ہے؟",
+     "from": "HOOK"
+    },
+    {
+     "scene": "city",
+     "roman": "Hazrat Abu Dharr Radiallahu Anhu bayan karte hain ke Nabi ﷺ ne unhein ek hukum diya.",
+     "urdu": "حضرت ابو ذر رضی اللہ عنہ بیان کرتے ہیں کہ نبی صلی اللہ علیہ وسلم نے انہیں ایک حکم دیا۔",
+     "from": "Abu Dharr (May Allah be pleased with him) reported: Messenger of Allah (ﷺ) commanded me..."
+    },
+    {
+     "scene": "fire",
+     "roman": "Nabi ﷺ ne farmaya: Aey Abu Dharr! Jab tum shorba pakao, toh us mein pani zyada rakho.",
+     "urdu": "نبی صلی اللہ علیہ وسلم نے فرمایا: اے ابو ذر! جب تم شوربا پکاؤ، تو اس میں پانی زیادہ رکھو۔",
+     "from": "O Abu Dharr! Whenever you prepare a broth, put plenty of water in it..."
+    },
+    {
+     "scene": "light",
+     "roman": "Aur apne padosiyon ke kisi gharane ka khayal karke unhein acchi tarah us mein se kuch bhej do.",
+     "urdu": "اور اپنے پڑوسیوں کے کسی گھرانے کا خیال کرکے انہیں اچھی طرح اس میں سے کچھ بھیج دو۔",
+     "from": "...and give some of it to your neighbours / look to a household of your neighbours and send them some of it with courtesy."
+    },
+    {
+     "scene": "night",
+     "roman": "Ek aur riwayat mein Hazrat Abu Dharr Radiallahu Anhu kehte hain: Mere khaleel Nabi ﷺ ne mujhe yeh naseehat farmaee thi.",
+     "urdu": "ایک اور روایت میں حضرت ابو ذر رضی اللہ عنہ کہتے ہیں: میرے خلیل نبی صلی اللہ علیہ وسلم نے مجھے یہ نصیحت فرمائی تھی۔",
+     "from": "In another narration of Muslim, narrated Abu Dharr: My friend, Messenger of Allah (ﷺ) advised me..."
+    },
+    {
+     "scene": "time",
+     "roman": "Salan banate waqt pani zyada karke padosiyon ko dena Nabi ﷺ ki khoobsoorat sunnat hai.",
+     "urdu": "سالن بناتے وقت پانی زیادہ کرکے پڑوسیوں کو دینا نبی صلی اللہ علیہ وسلم کی خوبصورت سنت ہے۔",
+     "from": "ENDING"
+    },
+    {
+     "scene": "mosque",
+     "roman": "Aap aakhri baar apne padosi ke ghar khana kab bheja tha? Comment mein batayein aur yeh sunnat share karein.",
+     "urdu": "آپ نے آخری بار اپنے پڑوسی کے گھر کھانا کب بھیجا تھا؟ کمنٹ میں بتائیں اور یہ سنت شیئر کریں۔",
+     "from": "ENDING"
+    }
+   ]
+  },
+  "check": {
+   "ok": true,
+   "problems": []
+  }
  }
 }
