@@ -3874,5 +3874,619 @@
    "ok": true,
    "problems": []
   }
+ },
+ "b3639": {
+  "model": "gemini-3.5-flash",
+  "checker": "gemini-3.5-flash-lite",
+  "script": {
+   "cover": [
+    "ANDHERI RAAT MEIN",
+    "KAISE ROSHNI HUI?"
+   ],
+   "theme": "night",
+   "post": "Sahih Bukhari ki yeh sachi riwayat suniye jab tareek raat mein do Sahaba ke aage charaghon jaisi roshni chalne lagi.",
+   "q": "Kya aapne pehle Sahih Bukhari ka yeh waqia suna tha?",
+   "cta": "SHARE THIS MIRACLE STORY",
+   "tags": "#SahihBukhari #IslamicHistory #HadithInUrdu #ProphetMuhammad",
+   "beats": [
+    {
+     "scene": "dark",
+     "roman": "Kya aapne kabhi tareek raat ke iss mu'jize ke baare mein suna hai?",
+     "urdu": "کیا آپ نے کبھی تاریک رات کے اس معجزے کے بارے میں سنا ہے؟",
+     "from": "HOOK"
+    },
+    {
+     "scene": "mosque",
+     "roman": "Hazrat Anas RA bayan karte hain ke Usaid bin Hudhair aur Abbad bin Bishr RA Nabi ﷺ ke ghar se nikle.",
+     "urdu": "حضرت انس رضی اللہ عنہ بیان کرتے ہیں کہ اسید بن حضیر اور عباد بن بشر رضی اللہ عنہما نبی صلی اللہ علیہ وسلم کے گھر سے نکلے۔",
+     "from": "Narrated Anas: Once two men from the companions of Allah's Messenger (ﷺ) [Usaid bin Hudhair and 'Abbad bin Bishr] went out of the house of the Prophet (ﷺ)"
+    },
+    {
+     "scene": "night",
+     "roman": "Wo aik bohot hi andheri aur tareek raat thi.",
+     "urdu": "وہ ایک بہت ہی اندھیری اور تاریک رات تھی۔",
+     "from": "on a very dark night."
+    },
+    {
+     "scene": "light",
+     "roman": "Phir kya hua? Un ke aage do charaghon jaisi cheez roshni karne lagi.",
+     "urdu": "پھر کیا ہوا؟ ان کے آگے دو چراغوں جیسی چیز روشنی کرنے لگی۔",
+     "from": "They were accompanied by two things that resembled two lamps lighting the way in front of them"
+    },
+    {
+     "scene": "road",
+     "roman": "Phir jab wo dono raste mein aik doosre se alag hue...",
+     "urdu": "پھر جب وہ دونوں راستے میں ایک دوسرے سے الگ ہوئے۔۔۔",
+     "from": "and when they parted"
+    },
+    {
+     "scene": "lamp",
+     "roman": "To har aik ke saath aik charagh jaisi roshni chalne lagi.",
+     "urdu": "تو ہر ایک کے ساتھ ایک چراغ جیسی روشنی چلنے لگی۔",
+     "from": "each of them was accompanied by one of those two things (lamps)"
+    },
+    {
+     "scene": "city",
+     "roman": "Yahan tak ke wo dono apne apne ghar walon ke paas pahunch gaye.",
+     "urdu": "یہاں تک کہ وہ دونوں اپنے اپنے گھر والوں کے پاس پہنچ گئے۔",
+     "from": "till they reached their homes."
+    },
+    {
+     "scene": "time",
+     "roman": "Aap ko yeh waqia kaisa laga? Comments mein batayein aur doston ke saath share karein.",
+     "urdu": "آپ کو یہ واقعہ کیسا لگا؟ کمنٹس میں بتائیں اور دوستوں کے ساتھ شیئر کریں۔",
+     "from": "ENDING"
+    }
+   ]
+  },
+  "check": {
+   "ok": false,
+   "problems": [
+    {
+     "beat": 2,
+     "issue": "The hadith text says 'two men from the companions', without naming them. The script explicitly names them as Usaid bin Hudhair and Abbad bin Bishr RA, which introduces outside information not present in this specific hadith text."
+    }
+   ]
+  }
+ },
+ "b5641": {
+  "model": "gemini-3.6-flash",
+  "checker": "gemini-3.5-flash-lite",
+  "script": {
+   "cover": [
+    "HAR DUKH AUR TAKLEEF",
+    "KA KAFFARA"
+   ],
+   "theme": "night",
+   "post": "Kya aap ko maloom hai ke ek chhota sa kanta chubhney par bhi Allah Ta'ala kya in'aam deta hai? Dekhein yeh azeem hadith.",
+   "q": "Kya aap mushkil waqt mein sabr karte hain?",
+   "cta": "SHARE KAREIN AUR FOLLOW KAREIN",
+   "tags": "#Hadith #IslamicReels #UrduHadith #ProphetMuhammad",
+   "beats": [
+    {
+     "scene": "night",
+     "roman": "Kya aap ki kisi takleef ya gham ka koi faida ho sakta hai?",
+     "urdu": "کیا آپ کی کسی تکلیف یا غم کا کوئی فائدہ ہو سکتا ہے؟",
+     "from": "HOOK"
+    },
+    {
+     "scene": "time",
+     "roman": "Hazrat Abu Sa'id Al-Khudri aur Hazrat Abu Hurairah R.A se riwayat hai ke Nabi ﷺ ne farmaya.",
+     "urdu": "حضرت ابو سعید الخدری اور حضرت ابو ہریرہ رضی اللہ عنہما سے روایت ہے کہ نبی صلی اللہ علیہ وسلم نے فرمایا۔",
+     "from": "Narrated Abu Sa'id Al-Khudri and Abu Huraira: The Prophet (ﷺ) said"
+    },
+    {
+     "scene": "dark",
+     "roman": "Musalman ko koi bhi thakawat, beemari, fikr ya gham nahi pahunchta...",
+     "urdu": "مسلمان کو کوئی بھی تھکاوٹ، بیماری، فکر یا غم نہیں پہنچتا۔۔۔",
+     "from": "No fatigue, nor disease, nor sorrow, nor sadness"
+    },
+    {
+     "scene": "rain",
+     "roman": "Aur na hi koi aza ya dukh pahunchta hai...",
+     "urdu": "اور نہ ہی کوئی اذیت یا دکھ پہنچتا ہے۔۔۔",
+     "from": "nor hurt, nor distress befalls a Muslim"
+    },
+    {
+     "scene": "garden",
+     "roman": "Hatta ke agar usay koi kanta bhi chubh jaye...",
+     "urdu": "حتیٰ کہ اگر اسے کوئی کانٹا بھی چبھ جائے۔۔۔",
+     "from": "even if it were the prick he receives from a thorn"
+    },
+    {
+     "scene": "light",
+     "roman": "Magar Allah us ke badle us ke gunah maaf kar deta hai.",
+     "urdu": "مگر اللہ اس کے بدلے اس کے گناہ معاف کر دیتا ہے۔",
+     "from": "but that Allah expiates some of his sins for that"
+    },
+    {
+     "scene": "night",
+     "roman": "Har takleef par sabr karein kyun ke yeh kaffara hai.",
+     "urdu": "ہر تکلیف پر صبر کریں کیونکہ یہ کفارہ ہے۔",
+     "from": "LINK"
+    },
+    {
+     "scene": "mosque",
+     "roman": "Is paigham ko share karein aur comments mein 'SubhanAllah' likhein.",
+     "urdu": "اس پیغام کو شیئر کریں اور کمنٹس میں 'سبحان اللہ' لکھیں۔",
+     "from": "ENDING"
+    }
+   ]
+  },
+  "check": {
+   "ok": true,
+   "problems": []
+  }
+ },
+ "b1167": {
+  "model": "gemini-3.6-flash",
+  "checker": "gemini-3.5-flash-lite",
+  "script": {
+   "cover": [
+    "MASJID MEIN AATAY HI",
+    "PEHLE YEH KAREIN!"
+   ],
+   "theme": "dawn",
+   "post": "Masjid mein daakhil hotay hi aksar log baith jatay hain. Jaaniye Nabi ﷺ ka is baare mein kya surena hukum hai.",
+   "q": "Kya aap masjid mein daakhil hotay hi pehle do raka'at adaa kartay hain?",
+   "cta": "SHARE THIS HADITH",
+   "tags": "#hadith #sunnah #masjid #namaz",
+   "beats": [
+    {
+     "scene": "mosque",
+     "roman": "Kya aap masjid mein daakhil hotay hi baith jatay hain?",
+     "urdu": "کیا آپ مسجد میں داخل ہوتے ہی بیٹھ جاتے ہیں؟",
+     "from": "HOOK"
+    },
+    {
+     "scene": "mosque",
+     "roman": "Hazrat Abu Qatada bin Rabi' Al-Ansari R.A se riwayat hai ke Nabi ﷺ ne ek ahem hukum farmaya.",
+     "urdu": "حضرت ابو قتادہ بن ربعی الانصاری رضی اللہ عنہ سے روایت ہے کہ نبی صلی اللہ علیہ وسلم نے ایک اہم حکم فرمایا۔",
+     "from": "Narrated Abu Qatada bin Rabi Al-Ansari: The Prophet (ﷺ) said..."
+    },
+    {
+     "scene": "mosque",
+     "roman": "Nabi ﷺ ne farmaya: Jab tum mein se koi masjid mein daakhil ho...",
+     "urdu": "نبی صلی اللہ علیہ وسلم نے فرمایا: جب تم میں سے کوئی مسجد میں داخل ہو...",
+     "from": "If anyone of you enters a Mosque..."
+    },
+    {
+     "scene": "prayer",
+     "roman": "...to wo us waqt tak na baithe jab tak do raka'at namaz na parh le.",
+     "urdu": "...تو وہ اس وقت تک نہ بیٹھے جب تک دو رکعت نماز نہ پڑھ لے؛",
+     "from": "...he should not sit until he has offered a two-rak`at prayer."
+    },
+    {
+     "scene": "light",
+     "roman": "Yeh Nabi ﷺ ki wazeh hidayat hai ke masjid ke ahtaram mein pehle do raka'at adaa ki jayein.",
+     "urdu": "یہ نبی صلی اللہ علیہ وسلم کی واضح ہدایت ہے کہ مسجد کے احترام میں پہلے دو رکعت ادا کی جائیں۔",
+     "from": "LINK"
+    },
+    {
+     "scene": "prayer",
+     "roman": "Agli baar jab bhi masjid daakhil hon, baithne se pehle do raka'at zaroor parhein.",
+     "urdu": "اگلی بار جب بھی مسجد داخل ہوں، بیٹھنے سے پہلے دو رکعت ضرور پڑھیں۔",
+     "from": "ENDING"
+    },
+    {
+     "scene": "mosque",
+     "roman": "Kya aap is sunnah par amal kartay hain? Comment mein batayein aur doosron tak share karein.",
+     "urdu": "کیا آپ اس سنت پر عمل کرتے ہیں؟ کمنٹ میں بتائیں اور دوسروں تک شیئر کریں۔",
+     "from": "ENDING"
+    }
+   ]
+  },
+  "check": {
+   "ok": true,
+   "problems": []
+  }
+ },
+ "b6170": {
+  "model": "gemini-3.6-flash",
+  "checker": "gemini-3.5-flash-lite",
+  "script": {
+   "cover": [
+    "JIN SE MUHABBAT HAI",
+    "UNHI KE SAATH HOGE?"
+   ],
+   "theme": "green",
+   "post": "Kya hum un logon ke saath ho sakte hain jin ke darje tak hum nahi pahunch paaye? Dekhiye Nabi ﷺ ka yeh irshaad.",
+   "q": "Aap ke dil mein kin nek logon ki muhabbat sab se zyada hai?",
+   "cta": "SHARE THIS HADITH",
+   "tags": "#hadith #sahihbukhari #islamicstory #urduhadith",
+   "beats": [
+    {
+     "scene": "time",
+     "roman": "Kya aap un logon se muhabbat karte hain jin ke aamaal bohot oonche hain?",
+     "urdu": "کیا آپ ان لوگوں سے محبت کرتے ہیں جن کے اعمال بہت اونچے ہیں؟",
+     "from": "HOOK"
+    },
+    {
+     "scene": "mosque",
+     "roman": "Hazrat Abu Musa Al-Ash'ari r.a. se riwayat hai ke Nabi ﷺ se ek sawal poocha gaya.",
+     "urdu": "حضرت ابو موسیٰ اشعری رضی اللہ عنہ سے روایت ہے کہ نبی صلی اللہ علیہ وسلم سے ایک سوال پوچھا گیا۔",
+     "from": "Narrated Abu Musa: It was said to the Prophet..."
+    },
+    {
+     "scene": "night",
+     "roman": "Poocha gaya ke ek shakhs kuch logon se muhabbat rakhta hai, lekin un ke aamaal tak nahi pahunch saka?",
+     "urdu": "پوچھا گیا کہ ایک شخص کچھ لوگوں سے محبت رکھتا ہے، لیکن ان کے اعمال تک نہیں پہنچ سکا؟",
+     "from": "A man may love some people but he cannot catch up with their good deeds?"
+    },
+    {
+     "scene": "road",
+     "roman": "Phir kya hua?",
+     "urdu": "پھر کیا ہوا؟",
+     "from": "LINK"
+    },
+    {
+     "scene": "light",
+     "roman": "Nabi ﷺ ne ek saaf aur mubarak jawab diya.",
+     "urdu": "نبی صلی اللہ علیہ وسلم نے ایک صاف اور مبارک جواب دیا۔",
+     "from": "LINK"
+    },
+    {
+     "scene": "garden",
+     "roman": "Nabi ﷺ ne farmaya: Insan us ke saath hai jis se woh muhabbat rakhta hai.",
+     "urdu": "نبی صلی اللہ علیہ وسلم نے فرمایا: انسان اس کے ساتھ ہے جس سے وہ محبت رکھتا ہے۔",
+     "from": "The Prophet (ﷺ) said, 'Everyone will be with those whom he loves'"
+    },
+    {
+     "scene": "quran",
+     "roman": "Ghaur karein ke aap ke dil mein kin logon ki muhabbat hai.",
+     "urdu": "غور کریں کہ آپ کے دل میں جن لوگوں کی محبت ہے۔",
+     "from": "ENDING"
+    },
+    {
+     "scene": "prayer",
+     "roman": "Is Hadees ko dosron tak share karein aur comment mein zaroor batayein.",
+     "urdu": "اس حدیث کو دوسروں تک شیئر کریں اور کمنٹ میں ضرور بتائیں۔",
+     "from": "ENDING"
+    }
+   ]
+  },
+  "check": {
+   "ok": true,
+   "problems": []
+  }
+ },
+ "b70": {
+  "model": "gemini-3.6-flash",
+  "checker": "gemini-3.5-flash-lite",
+  "script": {
+   "cover": [
+    "HAR ROZ NASEEHAT?",
+    "NABI ﷺ KA TAREEQA"
+   ],
+   "theme": "dawn",
+   "post": "Ibn Mas'ud har jumeraat ko hi wa'az kyun dete the aur har roz kyun nahi? Jaaniye Nabi ﷺ ka ye ahem tareeqa.",
+   "q": "Aap ke khayal mein deen ki baat batane ka sab se munasib waqt kaunsa hota hai?",
+   "cta": "LIKE SHARE AND COMMENT",
+   "tags": "#hadith #bukhari #sunnah #islamicreminders",
+   "beats": [
+    {
+     "scene": "time",
+     "roman": "Kya zyaada naseehat karne se log uqta sakte hain?",
+     "urdu": "کیا زیادہ نصیحت کرنے سے لوگ اکتا سکتے ہیں؟",
+     "from": "HOOK"
+    },
+    {
+     "scene": "mosque",
+     "roman": "Abu Wail riwayat karte hain ke Abdullah bin Mas'ud har jumeraat ko logon ko wa'az sunaya karte the.",
+     "urdu": "ابو وائل روایت کرتے ہیں کہ عبداللہ بن مسعود ہر جمعرات کے دن لوگوں کو وعظ سنایا کرتے تھے۔",
+     "from": "Abu Wail: Abdullah used to give a religious talk to the people on every Thursday."
+    },
+    {
+     "scene": "city",
+     "roman": "Ek aadmi ne un se kaha, 'Aey Abu 'Abdur-Rahman! Meri khwahish hai ke aap humein har roz wa'az sunayein.'",
+     "urdu": "ایک آدمی نے ان سے کہا، 'اے ابو عبدالرحمٰن! میں چاہتا ہوں کہ آپ ہمیں ہر روز وعظ سنایا کریں۔'",
+     "from": "Once a man said, 'O Aba `Abdur-Rahman! I wish if you could preach us daily.'"
+    },
+    {
+     "scene": "lamp",
+     "roman": "Phir Abdullah ne jawab diya, 'Mujhe is baat se koi cheez nahi rokti sivaaye is ke ke main napasand karta hoon ke tum tang aa jao.'",
+     "urdu": "پھر عبداللہ نے جواب دیا، 'مجھے اس بات سے کوئی چیز نہیں روکتی سوائے اس کے کہ میں ناپسند کرتا ہوں کہ تم تنگ آ جاؤ۔'",
+     "from": "He replied, 'The only thing which prevents me from doing so, is that I hate to bore you...'"
+    },
+    {
+     "scene": "light",
+     "roman": "'Aur main wa'az mein tumhari fursat ke waqt ka khayal mehooz rakhta hoon, jaise Nabi ﷺ humara khayal rakhte the.'",
+     "urdu": "'اور میں وعظ میں تمہاری فرصت کے وقت کا خیال رکھتا ہوں، جیسے نبی صلی اللہ علیہ وسلم ہمارا خیال رکھتے تھے۔'",
+     "from": "...and no doubt I take care of you in preaching by selecting a suitable time just as the Prophet (ﷺ) used to do with us..."
+    },
+    {
+     "scene": "quran",
+     "roman": "Nabi ﷺ yeh khayal is darr se rakhte the ke kaheen hum uqta na jayein.",
+     "urdu": "نبی صلی اللہ علیہ وسلم یہ خیال اس ڈر سے رکھتے تھے کہ کہیں ہم اکتا نہ جائیں۔",
+     "from": "...for fear of making us bored."
+    },
+    {
+     "scene": "road",
+     "roman": "Deen ki baat batate hue doosron ki fursat aur aaram ka khayal rakhna Nabi ﷺ ki sunnat hai.",
+     "urdu": "دین کی بات بتاتے ہوئے دوسروں کی فرصت اور آرام کا خیال رکھنا نبی صلی اللہ علیہ وسلم کی سنت ہے۔",
+     "from": "ENDING"
+    },
+    {
+     "scene": "prayer",
+     "roman": "Kya aap bhi naseehat karte hue munasib waqt ka khayal rakhte hain? Comments mein batayein aur share karein.",
+     "urdu": "کیا آپ بھی نصیحت کرتے ہوئے مناسب وقت کا خیال رکھتے ہیں؟ کمنٹس میں بتائیں اور شیئر کریں۔",
+     "from": "ENDING"
+    }
+   ]
+  },
+  "check": {
+   "ok": true,
+   "problems": []
+  }
+ },
+ "b7518": {
+  "model": "gemini-3.6-flash",
+  "checker": "gemini-3.5-flash-lite",
+  "script": {
+   "cover": [
+    "JANNAT KI SAB SE",
+    "BARI NEEMAT KYA?"
+   ],
+   "theme": "green",
+   "post": "Jannat ki tamaam neematon se bhi bari ek neemat hai. Janiye Nabi ﷺ ne is hadees mein kya farmaya.",
+   "q": "Kya aap ne pehle yeh azeem hadees suni thi?",
+   "cta": "SHARE AND COMMENT SUBHANALLAH",
+   "tags": "#Hadith #Jannat #Bukhari #IslamicReels",
+   "beats": [
+    {
+     "scene": "light",
+     "roman": "Kya aap jante hain ke jannat ki tamaam neematon se bhi bari neemat konsi hai?",
+     "urdu": "کیا آپ جانتے ہیں کہ جنت کی تمام نعمتوں سے بھی بڑی نعمت کونسی ہے؟",
+     "from": "HOOK"
+    },
+    {
+     "scene": "garden",
+     "roman": "Hazrat Abu Sa'id Al-Khudri R.A se riwayat hai ke Nabi ﷺ ne farmaya, Allah ta'ala jannat walon se farmaye ga: \"Ae jannat walo!\"",
+     "urdu": "حضرت ابو سعید خدری رضی اللہ عنہ سے روایت ہے کہ نبی صلی اللہ علیہ وسلم نے فرمایا، اللہ تعالیٰ جنت والوں سے فرمائے گا: \"اے جنت والو!\"",
+     "from": "Narrated Abu Sa`id Al-Khudri: The Prophet (ﷺ) said, \"Allah will say to the people of Paradise, 'O the people of Paradise!'\""
+    },
+    {
+     "scene": "light",
+     "roman": "Jannati arz karenge: \"Ham hazir hain ae hamare Rab, aur sari bhalai Tere dono haathon mein hai.\"",
+     "urdu": "جنتی عرض کریں گے: \"ہم حاضر ہیں اے ہمارے رب، اور ساری بھلائی تیرے دونوں ہاتھوں میں ہے۔\"",
+     "from": "They will say, 'Labbaik, O our Lord, and Sa`daik, and all the good is in Your Hands!'"
+    },
+    {
+     "scene": "garden",
+     "roman": "Phir Allah puchhe ga: \"Kya tum khush ho?\" Jannati arz karenge: \"Ham khush kyun na hon, jabke Tu ne hamein woh kuch diya jo kisi makhluq ko nahi diya.\"",
+     "urdu": "پھر اللہ پوچھے گا: \"کیا تم خوش ہو؟\" جنتی عرض کریں گے: \"ہم خوش کیوں نہ ہوں، جبکہ تو نے ہمیں وہ کچھ دیا جو کسی مخلوق کو نہیں دیا۔\"",
+     "from": "Allah will say, 'Are you satisfied?' They will say, 'Why shouldn't we be satisfied, O our Lord as You have given us what You have not given to any of Your created beings?'"
+    },
+    {
+     "scene": "light",
+     "roman": "Allah ta'ala farmaye ga: \"Kya main tumhein is se bhi afzal inam na doon?\" Jannati puchhenge: \"Ae Rab, is se afzal kya cheez ho sakti hai?\"",
+     "urdu": "اللہ تعالیٰ فرمائے گا: \"کیا میں تمہیں اس سے بھی افضل انعام نہ دوں؟\" جنتی پوچھیں گے: \"اے رب، اس سے افضل کیا چیز ہو سکتی ہے؟\"",
+     "from": "He will say, 'Shall I not give you something better than that?' They will say, 'O our Lord! What else could be better than that?'"
+    },
+    {
+     "scene": "garden",
+     "roman": "Allah farmaye ga: \"Main tum par apni raza utarta hoon, ab is ke baad kabhi tum se naraz nahi hoonga.\"",
+     "urdu": "اللہ فرمائے گا: \"میں تم پر اپنی رضا اتارتاتھوں، اب اس کے بعد کبھی تم سے ناراض نہیں ہوں گا۔\"",
+     "from": "He will say, 'I bestow My Pleasure on you and will never be angry with you after that ever.'"
+    },
+    {
+     "scene": "light",
+     "roman": "Is azeem hadees ko dosron tak pohnchayein aur comment mein 'SubhanAllah' zaroor likhein.",
+     "urdu": "اس عظیم حدیث کو دوسروں تک پہنچائیں اور کمنٹ میں 'سبحان اللہ' ضرور لکھیں۔",
+     "from": "ENDING"
+    }
+   ]
+  },
+  "check": {
+   "ok": true,
+   "problems": []
+  }
+ },
+ "b6045": {
+  "model": "gemini-3.6-flash",
+  "checker": "gemini-3.5-flash-lite",
+  "script": {
+   "cover": [
+    "KAFIR YAA FASIQ",
+    "KEHNE SE BACHEIN"
+   ],
+   "theme": "fire",
+   "post": "Kisi par bina thos wajha ke kufr ya gunah ka ilzam lagana kitna sangeen hai? Hadees ki roshni mein jaanein.",
+   "q": "Kya aapne yeh Hadees pehle suni thi?",
+   "cta": "SHARE KAREIN AUR COMMENT KAREIN",
+   "tags": "#hadees #islamicreminder #prophetmuhammad #urduhadees",
+   "beats": [
+    {
+     "scene": "dark",
+     "roman": "Kya aap kisi ko Fasiq ya Kafir kehne ka anjam jante hain?",
+     "urdu": "کیا آپ کسی کو فاسق یا کافر کہنے کا انجام جانتے ہیں؟",
+     "from": "HOOK"
+    },
+    {
+     "scene": "night",
+     "roman": "Hazrat Abu Dharr رضی اللہ عنہ se riwayat hai ke unhone Nabi ﷺ ko yeh farmate suna.",
+     "urdu": "حضرت ابوذر رضی اللہ عنہ سے روایت ہے کہ انہوں نے نبی صلی اللہ علیہ وسلم کو یہ فرماتے سنا۔",
+     "from": "Abu Dharr reported: I heard the Messenger of Allah ﷺ saying"
+    },
+    {
+     "scene": "fire",
+     "roman": "Nabi ﷺ ne farmaya ke agar koi shakhs kisi doosre shakhs par fasooh (gunahgari) ka ilzam lagaye...",
+     "urdu": "نبی صلی اللہ علیہ وسلم نے فرمایا کہ اگر کوئی شخص کسی دوسرے شخص پر فسوق (گناہگاری) کا الزام لگائے۔۔۔",
+     "from": "If somebody accuses another of Fusuq"
+    },
+    {
+     "scene": "storm",
+     "roman": "...ya us par kufr ka ilzam lagaye...",
+     "urdu": "۔۔۔یا اس پر کفر کا الزام لگائے۔۔۔",
+     "from": "or accuses him of Kufr"
+    },
+    {
+     "scene": "time",
+     "roman": "...aur woh shakhs darhaqeeqat aisa na ho...",
+     "urdu": "۔۔۔اور وہ شخص درحقیقت ایسا نہ ہو۔۔۔",
+     "from": "if his companion is innocent"
+    },
+    {
+     "scene": "fire",
+     "roman": "...toh woh ilzam khud kehne wale par hi laut aata hai.",
+     "urdu": "۔۔۔تو وہ الزام خود کہنے والے پر ہی لوٹ آتا ہے۔",
+     "from": "such an accusation will revert to him"
+    },
+    {
+     "scene": "light",
+     "roman": "Bina tahqeeq kisi par kashida ilzam lagane se bachein.",
+     "urdu": "بنا تحقیق کسی پر کشیدہ الزام لگانے سے بچیں۔",
+     "from": "ENDING"
+    },
+    {
+     "scene": "road",
+     "roman": "Is Hadees ko aage share karein aur comments mein SubhanAllah likhein.",
+     "urdu": "اس حدیث کو آگے شیئر کریں اور کمنٹس میں سبحان اللہ لکھیں۔",
+     "from": "ENDING"
+    }
+   ]
+  },
+  "check": {
+   "ok": true,
+   "problems": []
+  }
+ },
+ "r443": {
+  "model": "gemini-3.6-flash",
+  "checker": "gemini-3.5-flash-lite",
+  "script": {
+   "cover": [
+    "ALLAH KI RAHMAT",
+    "AUR USKA AZAB"
+   ],
+   "theme": "night",
+   "post": "Allah ki bakhshish kitni bari hai aur Uska azab kitna sakht? Iss sahih hadith mein dono ki zaroori haqeeqat bayan hui hai.",
+   "q": "Kya aap ne kabhi Allah ki rahmat aur azab ke balance par ghor kiya hai?",
+   "cta": "SHARE THIS VIDEO",
+   "tags": "#SahihMuslim #Hadith #IslamicReels #UrduHadith",
+   "beats": [
+    {
+     "scene": "night",
+     "roman": "Kya aap jante hain ke agar momin ko Allah ke azab ka poora ilm ho jaye to kya hoga?",
+     "urdu": "کیا آپ جانتے ہیں کہ اگر مومن کو اللہ کے عذاب کا پورا علم ہو جائے تو کیا ہوگا؟",
+     "from": "HOOK"
+    },
+    {
+     "scene": "mosque",
+     "roman": "Hazrat Abu Hurairah R.A. se riwayat hai ke Nabi ﷺ ne ek aham baat irshad farmayi.",
+     "urdu": "حضرت ابو ہریرہ رضی اللہ عنہ سے روایت ہے کہ نبی صلی اللہ علیہ وسلم نے ایک اہم بات ارشاد فرمائی۔",
+     "from": "Abu Hurairah (May Allah be pleased with him) reported: Messenger of Allah (ﷺ) said"
+    },
+    {
+     "scene": "fire",
+     "roman": "Nabi ﷺ ne farmaya ke agar momin ko us azab ka ilm ho jaye jo Allah ke paas hai...",
+     "urdu": "نبی صلی اللہ علیہ وسلم نے فرمایا کہ اگر مومن کو اس عذاب کا علم ہو جائے جو اللہ کے پاس ہے...",
+     "from": "If a believer had full knowledge of the chastisement of Allah"
+    },
+    {
+     "scene": "dark",
+     "roman": "To koi ek shakhs bhi Uski Jannat ki tamanna na kare.",
+     "urdu": "تو کوئی ایک شخص بھی اس کی جنت کی تمنا نہ کرے۔",
+     "from": "none would covet His Jannah"
+    },
+    {
+     "scene": "time",
+     "roman": "Phir Nabi ﷺ ne is ke dusre pehlu ke baare mein kya farmaya?",
+     "urdu": "پھر نبی صلی اللہ علیہ وسلم نے اس کے دوسرے پہلو کے بارے میں کیا فرمایا؟",
+     "from": "LINK"
+    },
+    {
+     "scene": "light",
+     "roman": "Nabi ﷺ ne farmaya ke agar kaafir ko Allah ki us rahmat ka ilm ho jaye jo Us ke paas hai...",
+     "urdu": "نبی صلی اللہ علیہ وسلم نے فرمایا کہ اگر کافر کو اللہ کی اس رحمت کا علم ہو جائے جو اس کے پاس ہے...",
+     "from": "and were an infidel to know the Mercy Allah has"
+    },
+    {
+     "scene": "garden",
+     "roman": "To koi ek shakhs bhi Uski Jannat se mayoos na ho.",
+     "urdu": "تو کوئی ایک شخص بھی اس کی جنت سے مایوس نہ ہو۔",
+     "from": "none would despair of His Jannah"
+    },
+    {
+     "scene": "quran",
+     "roman": "Is paigham ko doosron tak pohanchayein, video ko share karein aur comments mein apni rai likhein.",
+     "urdu": "اس پیغام کو دوسروں تک پہنچائیں، ویڈیو کو شیئر کریں اور کمنٹس میں اپنی رائے لکھیں۔",
+     "from": "ENDING"
+    }
+   ]
+  },
+  "check": {
+   "ok": true,
+   "problems": []
+  }
+ },
+ "b2015": {
+  "model": "gemini-3.6-flash",
+  "checker": "gemini-3.5-flash-lite",
+  "script": {
+   "cover": [
+    "LAYLAT UL QADR KAB",
+    "SAHAABA KE KHWAAB"
+   ],
+   "theme": "night",
+   "post": "Sahaba-e-Karam ne khwaab mein Laylat ul Qadr ke baare mein kya dekha? Aaiye Sahih Hadith ki roshni mein jaante hain.",
+   "q": "Aap Ramadan ki aakhri raaton mein Laylat ul Qadr kaise talaash karte hain?",
+   "cta": "SHARE THIS SUNNAH NOW",
+   "tags": "#LaylatUlQadr #Hadith #Ramadan #Sunnah",
+   "beats": [
+    {
+     "scene": "night",
+     "roman": "Kya aap jaante hain ke Sahaba-e-Karam ko Shab-e-Qadr ke baare mein khwaab mein kya dikhaya gaya?",
+     "urdu": "کیا آپ جانتے ہیں کہ صحابہ کرام کو شب قدر کے بارے میں خواب میں کیا دکھایا گیا؟",
+     "from": "HOOK"
+    },
+    {
+     "scene": "night",
+     "roman": "Hazrat Abdullah bin Umar radiyallahu anhuma riwayat karte hain ke Nabi ﷺ ke kuch sahaba ko khwaab mein Laylat ul Qadr dikhayi gayi.",
+     "urdu": "حضرت عبداللہ بن عمر رضی اللہ عنہما روایت کرتے ہیں کہ نبی صلی اللہ علیہ وسلم کے کچھ صحابہ کو خواب میں شب قدر دکھائی گئی۔",
+     "from": "Narrated Ibn 'Umar: Some men amongst the companions of the Prophet (ﷺ) were shown in their dreams that the night of Qadr was in the last seven nights of Ramadan."
+    },
+    {
+     "scene": "time",
+     "roman": "Yeh khwaab Ramadan ki aakhri saat raaton mein dekha gaya tha.",
+     "urdu": "یہ خواب رمضان کی آخری سات راتوں میں دیکھا گیا تھا۔",
+     "from": "was in the last seven nights of Ramadan."
+    },
+    {
+     "scene": "mosque",
+     "roman": "Phir kya hua? Jab Sahaba ne yeh baat bataaye, toh Nabi ﷺ ne un ki baat suni.",
+     "urdu": "پھر کیا ہوا؟ جب صحابہ نے یہ بات بتائی، تو نبی صلی اللہ علیہ وسلم نے ان کی بات سنی۔",
+     "from": "LINK"
+    },
+    {
+     "scene": "light",
+     "roman": "Nabi ﷺ ne farmaya: Main dekh raha hoon ke tumhare sab ke khwaab aakhri saat raaton par متفق (muttafiq) ho gaye hain.",
+     "urdu": "نبی صلی اللہ علیہ وسلم نے فرمایا: میں دیکھ رہا ہوں کہ تمہارے سب کے خواب آخری سات راتوں پر متفق ہو گئے ہیں۔",
+     "from": "Allah's Messenger (ﷺ) said, 'I see that your dreams all agree upon the last seven nights...'"
+    },
+    {
+     "scene": "prayer",
+     "roman": "Aap ﷺ ne farmaya: Is liye jo shakhs is ki talaash karna chahe, woh ise aakhri saat raaton mein talaash kare.",
+     "urdu": "آپ صلی اللہ علیہ وسلم نے فرمایا: اس لیے جو شخص اس کی تلاش کرنا چاہے، وہ اسے آخری سات راتوں میں تلاش کرے۔",
+     "from": "and whoever wants to search for it should search in the last seven (nights)."
+    },
+    {
+     "scene": "quran",
+     "roman": "Aain, Ramadan ki aakhri saat raaton mein is ba-barakat raat ko talaash karein.",
+     "urdu": "آئیں، رمضان کی آخری سات راتوں میں اس بابرکت رات کو تلاش کریں۔",
+     "from": "ENDING"
+    },
+    {
+     "scene": "night",
+     "roman": "Is sunnah ko doosron tak pohanchane ke liye video share karein aur comment mein ameen likhein.",
+     "urdu": "اس سنت کو دوسروں تک پہنچانے کے لیے ویڈیو شیئر کریں اور کمنٹ میں آمین لکھیں۔",
+     "from": "ENDING"
+    }
+   ]
+  },
+  "check": {
+   "ok": true,
+   "problems": []
+  }
  }
 }
